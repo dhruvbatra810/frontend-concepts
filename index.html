@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontend Interview Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0b;
+  --bg2: #111113;
+  --bg3: #18181c;
+  --bg4: #1e1e24;
+  --border: #2a2a32;
+  --border2: #333340;
+  --text: #f0f0f4;
+  --text2: #a0a0b0;
+  --text3: #606070;
+  --accent: #7c6af7;
+  --accent2: #a89cf7;
+  --html: #e8834a;
+  --css: #2bb5a0;
+  --js: #f0c832;
+  --react: #61dafb;
+  --next: #9b8af4;
+  --hooks: #f06292;
+  --web: #34d399;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER */
+.site-header {
+  padding: 3rem 2rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--border);
+}
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.site-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #f0f0f4 0%, #a0a0b0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.site-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+.header-stats {
+  display: flex;
+  gap: 1.5rem;
+  padding-top: 0.25rem;
+}
+.hstat { text-align: right; }
+.hstat-num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+.hstat-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.progress-global {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.progress-track {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.progress-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text3);
+  white-space: nowrap;
+}
+
+/* NAV TABS */
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+.nav-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-tab {
+  padding: 1rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text3);
+  cursor: pointer;
+  border: none;
+  background: none;
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.2s;
+}
+.nav-tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0; right: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+.nav-tab:hover { color: var(--text2); }
+.nav-tab.active { color: var(--text); }
+.nav-tab.active::after { transform: scaleX(1); }
+.nav-tab[data-tab="html"].active  { color: var(--html); }
+.nav-tab[data-tab="css"].active   { color: var(--css); }
+.nav-tab[data-tab="js"].active    { color: var(--js); }
+.nav-tab[data-tab="react"].active { color: var(--react); }
+.nav-tab[data-tab="next"].active  { color: var(--next); }
+.nav-tab[data-tab="hooks"].active { color: var(--hooks); }
+.nav-tab[data-tab="web"].active   { color: var(--web); }
+
+/* MAIN */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* FILTER BAR */
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.filter-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.fbtn {
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.fbtn:hover { border-color: var(--text3); color: var(--text2); }
+.fbtn.on { background: var(--bg3); border-color: var(--border2); color: var(--text); }
+
+/* TAB STATS */
+.tab-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+.tstat {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  text-align: center;
+}
+.tstat-num {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+.tstat-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 3px;
+}
+
+/* SECTION */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* QUESTION CARD */
+.q-list { display: flex; flex-direction: column; gap: 6px; }
+.q-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg2);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.q-card:hover { border-color: var(--border2); }
+.q-card.open { border-color: var(--border2); }
+
+.q-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  cursor: pointer;
+  user-select: none;
+}
+.q-num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text3);
+  min-width: 24px;
+}
+.done-btn {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border2);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  font-size: 9px;
+  color: transparent;
+}
+.done-btn.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.q-text {
+  flex: 1;
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.5;
+  font-weight: 400;
+}
+.heat { display: flex; gap: 3px; flex-shrink: 0; }
+.heat-dot { width: 5px; height: 5px; border-radius: 50%; }
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+.badge-core     { background: rgba(123,197,255,0.1); color: #7bc5ff; border: 1px solid rgba(123,197,255,0.2); }
+.badge-tricky   { background: rgba(255,183,77,0.1);  color: #ffb74d; border: 1px solid rgba(255,183,77,0.2); }
+.badge-deep     { background: rgba(240,98,146,0.1);  color: #f06292; border: 1px solid rgba(240,98,146,0.2); }
+.badge-everyday { background: rgba(43,181,160,0.1);  color: #2bb5a0; border: 1px solid rgba(43,181,160,0.2); }
+.badge-sometimes{ background: rgba(255,183,77,0.1);  color: #ffb74d; border: 1px solid rgba(255,183,77,0.2); }
+.badge-rarely   { background: rgba(150,150,160,0.1); color: #909098; border: 1px solid rgba(150,150,160,0.2); }
+.badge-new      { background: rgba(156,138,244,0.1); color: #9c8af4; border: 1px solid rgba(156,138,244,0.2); }
+
+.router-badge {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  padding: 2px 7px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+.rb-both  { background: rgba(43,181,160,0.1);  color: #2bb5a0; border: 1px solid rgba(43,181,160,0.2); }
+.rb-app   { background: rgba(156,138,244,0.1); color: #9c8af4; border: 1px solid rgba(156,138,244,0.2); }
+.rb-pages { background: rgba(123,197,255,0.1); color: #7bc5ff; border: 1px solid rgba(123,197,255,0.2); }
+
+.chevron {
+  width: 14px; height: 14px;
+  color: var(--text3);
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.q-card.open .chevron { transform: rotate(180deg); }
+
+.q-body {
+  display: none;
+  padding: 14px 16px 16px 50px;
+  border-top: 1px solid var(--border);
+}
+.q-card.open .q-body { display: block; }
+
+.q-answer {
+  font-size: 0.84rem;
+  color: var(--text2);
+  line-height: 1.85;
+}
+
+.dual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+.dual-col {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: var(--text2);
+  line-height: 1.7;
+}
+.dual-col-title {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.pages-title { color: #7bc5ff; }
+.app-title   { color: #9c8af4; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background: var(--bg3);
+  color: var(--accent2);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.dual-col code { background: var(--bg4); }
+
+.code-block {
+  margin-top: 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: #c9d1d9;
+  line-height: 1.75;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.tip-box {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--border2);
+  font-size: 0.78rem;
+  color: var(--text3);
+  line-height: 1.6;
+}
+.tip-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 3px;
+}
+
+/* web tab table */
+.atbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  margin-top: 10px;
+}
+.atbl th {
+  text-align: left;
+  padding: 6px 10px;
+  background: var(--bg3);
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+.atbl td {
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(42,42,50,0.6);
+  color: var(--text2);
+  vertical-align: top;
+}
+.atbl tr:last-child td { border-bottom: none; }
+.atbl td strong { color: var(--text); }
+
+.tip-green {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-left: 2px solid rgba(52,211,153,0.5);
+  font-size: 0.78rem;
+  color: #6ee7b7;
+  line-height: 1.7;
+  background: rgba(52,211,153,0.04);
+  border-radius: 0 4px 4px 0;
+}
+
+/* EMPTY STATE */
+.empty {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .site-header { padding: 2rem 1rem 1.5rem; }
+  .main { padding: 1.5rem 1rem; }
+  .nav-inner { padding: 0 1rem; }
+  .dual-grid { grid-template-columns: 1fr; }
+  .tab-stats { grid-template-columns: repeat(2, 1fr); }
+  .header-stats { gap: 1rem; }
+  .q-text { font-size: 0.82rem; }
+  .q-body { padding-left: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div>
+      <h1 class="site-title">Frontend<br>Interview Prep</h1>
+      <p class="site-subtitle">HTML · CSS · JS · React · Next.js · Hooks · Browser & Web</p>
+    </div>
+    <div class="header-stats">
+      <div class="hstat">
+        <div class="hstat-num" id="total-q">0</div>
+        <div class="hstat-label">Questions</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num" id="total-done">0</div>
+        <div class="hstat-label">Done</div>
+      </div>
+    </div>
+  </div>
+  <div class="progress-global">
+    <div class="progress-track"><div class="progress-fill" id="global-progress"></div></div>
+    <div class="progress-label" id="progress-pct">0%</div>
+  </div>
+</header>
+
+<nav class="nav-wrap">
+  <div class="nav-inner" id="nav-tabs">
+    <button class="nav-tab active" data-tab="html">HTML</button>
+    <button class="nav-tab" data-tab="css">CSS</button>
+    <button class="nav-tab" data-tab="js">JavaScript</button>
+    <button class="nav-tab" data-tab="react">React</button>
+    <button class="nav-tab" data-tab="next">Next.js</button>
+    <button class="nav-tab" data-tab="hooks">Hooks</button>
+    <button class="nav-tab" data-tab="web">Browser &amp; Web</button>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="tab-stats" id="tab-stats"></div>
+  <div class="filter-bar">
+    <span class="filter-label">Filter</span>
+    <button class="fbtn on" data-f="all">All</button>
+    <button class="fbtn" data-f="core">Core</button>
+    <button class="fbtn" data-f="tricky">Tricky</button>
+    <button class="fbtn" data-f="deep">Deep</button>
+  </div>
+  <div id="q-container"></div>
+</main>
+
+<script>
+var DB = {
+  html: {
+    color: '#e8834a',
+    sections: [
+      { title: 'Fundamentals', questions: [
+        { q: 'What does DOCTYPE do and why is it needed?', type:'core', heat:3, a:'Tells the browser which HTML version the document uses, triggering standards mode vs quirks mode. Always use <code>&lt;!DOCTYPE html&gt;</code> for HTML5.' },
+        { q: 'Semantic HTML — what is it and why does it matter?', type:'core', heat:3, a:'Semantic elements like <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;header&gt;</code> describe content meaning, not just appearance. Improves accessibility, SEO, and readability.' },
+        { q: 'Difference between <code>id</code> and <code>class</code>?', type:'core', heat:3, a:'<code>id</code> is unique per page with higher CSS specificity. <code>class</code> is reusable across elements. Use <code>id</code> for anchors/JS hooks; <code>class</code> for styling groups.' },
+        { q: 'How does the browser render HTML? Describe the critical rendering path.', type:'deep', heat:2, a:'Parses HTML → builds DOM. Parses CSS → builds CSSOM. Combines into Render Tree. Layout computes positions, Paint draws pixels, Composite handles layers. JS blocks parsing unless using <code>defer</code>/<code>async</code>.' },
+        { q: 'Difference between <code>async</code> and <code>defer</code> on script tags?', type:'core', heat:3, a:'<code>async</code> loads in parallel, executes immediately when ready (may block parsing). <code>defer</code> loads in parallel, executes only after HTML parsing is complete and in document order. Prefer <code>defer</code> for most scripts.' },
+      ]},
+      { title: 'Accessibility & Best Practices', questions: [
+        { q: 'What are ARIA roles and when should you use them?', type:'core', heat:2, a:'ARIA attributes like <code>role="dialog"</code>, <code>aria-label</code>, <code>aria-live</code> communicate semantics to screen readers. Use only when native HTML elements cannot express the meaning.' },
+        { q: 'What is the purpose of <code>alt</code> text on images?', type:'core', heat:2, a:'Text fallback for screen readers and when images fail to load. Decorative images use <code>alt=""</code>; informative images need descriptive alt text.' },
+        { q: 'Why should CSS <code>&lt;link&gt;</code> be in <code>&lt;head&gt;</code> and JS use <code>defer</code>?', type:'tricky', heat:3, a:'CSS in <code>&lt;head&gt;</code> prevents FOUC. Scripts with <code>defer</code> download in parallel and execute after parsing — no blocking. Old advice was JS before <code>&lt;/body&gt;</code>; <code>defer</code> is the modern equivalent and strictly better.' },
+        { q: 'What are <code>data-*</code> attributes?', type:'tricky', heat:2, a:'Custom HTML attributes for storing extra info. Accessible via <code>el.dataset.myValue</code> in JS. Great for E2E test selectors (<code>data-testid</code>) or small amounts of non-critical metadata.' },
+        { q: 'What are OG tags and why do they matter?', type:'core', heat:2, a:'Open Graph tags (<code>&lt;meta property="og:title"&gt;</code>, <code>og:image</code>, <code>og:description</code>) control how your page appears when shared on social media (Twitter, LinkedIn, WhatsApp). Without them, platforms guess — usually badly. Put them in <code>&lt;head&gt;</code>. In Next.js App Router, export a <code>metadata</code> object instead of writing them manually.' },
+      ]},
+    ]
+  },
+
+  css: {
+    color: '#2bb5a0',
+    sections: [
+      { title: 'Box Model & Layout', questions: [
+        { q: 'Explain the CSS box model.', type:'core', heat:3, a:'Every element: content → padding → border → margin. <code>box-sizing: border-box</code> makes width/height include padding and border — strongly recommended, makes layouts predictable.' },
+        { q: 'Flexbox vs Grid — when do you use each?', type:'core', heat:3, a:'Flexbox is 1-dimensional (row or column) — navbars, card rows, centering. Grid is 2-dimensional — page layouts, galleries, anything needing row + column alignment. They can be nested.' },
+        { q: 'What are CSS positioning modes?', type:'core', heat:3, a:'<code>static</code> (default), <code>relative</code> (offset from own position), <code>absolute</code> (nearest positioned ancestor), <code>fixed</code> (viewport-relative), <code>sticky</code> (scrolls until threshold then sticks).' },
+        { q: 'How does CSS specificity work?', type:'tricky', heat:3, a:'Inline styles (1000) > ID (100) > class/pseudo-class/attribute (10) > element (1). Higher number wins. <code>!important</code> overrides all. When tied, last-declared wins.' },
+        { q: 'What is <code>z-index</code> and what creates a stacking context?', type:'tricky', heat:2, a:'<code>z-index</code> controls paint order. A stacking context is created by: positioned elements with z-index ≠ auto, <code>opacity &lt; 1</code>, <code>transform</code>, <code>filter</code>, <code>will-change</code>. z-index only competes within the same stacking context.' },
+      ]},
+      { title: 'Responsive & Advanced', questions: [
+        { q: 'What are CSS custom properties and how do they differ from Sass variables?', type:'core', heat:2, a:'CSS vars (<code>--color: red</code>) are runtime, inherited, cascade-aware, updatable by JS. Sass vars are compile-time only. CSS vars enable dynamic theming and respond to media queries.' },
+        { q: 'Why is animating <code>transform</code> better than animating <code>left/top</code>?', type:'tricky', heat:2, a:'<code>transform</code> and <code>opacity</code> are handled by the GPU compositor — no layout or paint step triggered. Animating <code>left</code>/<code>top</code> forces expensive layout recalculations every frame.' },
+        { q: 'Mobile-first vs desktop-first responsive design?', type:'core', heat:2, a:'Mobile-first uses <code>min-width</code> breakpoints — starts simple, adds complexity. Desktop-first uses <code>max-width</code>. Mobile-first preferred — aligns with how most users browse.' },
+        { q: 'What is the difference between em, rem, px, vw?', type:'core', heat:2, a:'<code>px</code> is fixed. <code>em</code> is relative to parent font-size. <code>rem</code> is relative to root (<code>html</code>) font-size — consistent. <code>vw/vh</code> relative to viewport. Use <code>rem</code> for spacing/typography.' },
+        { q: "If html has font-size set in px, what is h1's font-size?", type:'tricky', heat:2, a:"Browser default gives h1 a size of ~2em relative to its parent. If <code>html { font-size: 20px }</code> and h1 is unstyled, h1 = ~40px (2 × 20px). But if h1 uses <code>rem</code>: 2rem = 40px. The 62.5% trick sets <code>html { font-size: 62.5% }</code> making 1rem = 10px for easy mental math." },
+      ]},
+    ]
+  },
+
+  js: {
+    color: '#f0c832',
+    sections: [
+      { title: 'Core Language', questions: [
+        { q: 'Explain closures with a practical use case.', type:'core', heat:3, a:'A closure remembers variables from its lexical scope even after the outer function returns. Uses: debounce, throttle, memoization, module pattern, private state, partial application.' },
+        { q: 'What is the event loop? Microtasks vs macrotasks?', type:'core', heat:3, a:'Microtasks (Promise callbacks, <code>queueMicrotask</code>) run before the next macrotask (setTimeout, setInterval, I/O). So <code>Promise.then</code> always runs before <code>setTimeout(..., 0)</code>.' },
+        { q: 'How does <code>this</code> work in JavaScript?', type:'tricky', heat:3, a:'Determined at call time. In methods: calling object. In regular functions: <code>undefined</code> (strict) or <code>window</code>. Arrow functions capture <code>this</code> lexically. <code>bind</code>/<code>call</code>/<code>apply</code> override it.' },
+        { q: 'What is hoisting?', type:'core', heat:3, a:'<code>var</code> is hoisted and initialized to <code>undefined</code>. <code>let</code>/<code>const</code> are hoisted but in Temporal Dead Zone — accessing before declaration throws ReferenceError. Function declarations are fully hoisted.' },
+        { q: 'What are Promises and async/await?', type:'core', heat:3, a:'Promise represents a future value. <code>async/await</code> is syntax sugar. <code>Promise.all</code> for parallel tasks, <code>Promise.allSettled</code> when you need all results, <code>Promise.race</code> for timeouts.' },
+        { q: 'What is == vs ===?', type:'core', heat:3, a:'<code>==</code> coerces types before comparing (<code>0 == "0"</code> → true). <code>===</code> checks value AND type — no coercion. Always prefer <code>===</code>. Classic: <code>null == undefined</code> → true, but <code>null === undefined</code> → false.' },
+      ]},
+      { title: 'Async, DOM & Performance', questions: [
+        { q: 'What is debounce vs throttle? Implement debounce.', type:'core', heat:3, a:'Debounce: delays until N ms of inactivity — search input, resize. Throttle: limits to once per N ms — scroll events.<br><br><code>function debounce(fn, ms) { let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); }; }</code>' },
+        { q: 'Explain event delegation. Why is it useful?', type:'core', heat:3, a:'Single listener on a parent instead of many on children. Uses event bubbling. Good for dynamic lists. Memory efficient. Identify actual element via <code>e.target</code>.' },
+        { q: 'Difference between localStorage, sessionStorage, and cookies?', type:'core', heat:2, a:'<code>localStorage</code>: persists until cleared, 5MB, JS only. <code>sessionStorage</code>: cleared on tab close. Cookies: sent with every HTTP request, ~4KB, can be HttpOnly. Use cookies for auth tokens; localStorage for preferences.' },
+        { q: 'Explain call, apply, and bind.', type:'tricky', heat:2, a:'All set <code>this</code> explicitly. <code>call(ctx,a,b)</code> invokes immediately. <code>apply(ctx,[a,b])</code> invokes with array. <code>bind(ctx)</code> returns a new function — does not invoke. Use for callbacks, partial application.' },
+        { q: 'What are Web Workers?', type:'deep', heat:1, a:'Run JS in a background thread off the main thread. Use for CPU-heavy tasks (image processing, data parsing) that would block the UI. Communicate via <code>postMessage</code>. No DOM access.' },
+      ]},
+    ]
+  },
+
+  react: {
+    color: '#61dafb',
+    sections: [
+      { title: 'Core Concepts', questions: [
+        { q: 'What is the virtual DOM and how does React use it?', type:'core', heat:3, a:'Lightweight JS representation of the real DOM. On state change, React diffs the new virtual DOM against the previous (reconciliation) and applies only minimal real DOM changes. Avoids expensive full re-renders.' },
+        { q: 'Explain the React component lifecycle (functional).', type:'core', heat:3, a:'Mount: renders, <code>useEffect([])</code> runs after. Update: state/prop change triggers re-render, matching <code>useEffect</code> runs. Unmount: cleanup function inside <code>useEffect</code> runs. Class equivalent: <code>componentDidMount</code>, <code>componentDidUpdate</code>, <code>componentWillUnmount</code>.' },
+        { q: 'useState vs useReducer — when do you choose each?', type:'core', heat:3, a:'<code>useState</code> for simple independent state. <code>useReducer</code> when: multiple related values, next state depends on previous in complex ways, transitions follow named patterns. Makes logic testable.' },
+        { q: 'What is prop drilling and how do you solve it?', type:'core', heat:3, a:"Passing props through intermediate components that don't need them. Solutions: Context (low-frequency globals like theme/auth), Zustand/Redux (high-frequency updates), component composition (children pattern)." },
+        { q: 'What is React Context and what are its limitations?', type:'core', heat:2, a:'Passes data through component tree without prop drilling. Limitation: every consumer re-renders when context value changes. For high-frequency state, prefer Zustand/Redux over Context.' },
+        { q: 'Why did React move from class components to functional components?', type:'core', heat:3, a:'Class components had issues: <code>this</code> binding confusion, complex lifecycle methods, logic hard to reuse (mixins, HOCs were messy). Hooks solved this: <code>useState</code> replaces state, <code>useEffect</code> replaces lifecycle methods, custom hooks replace mixins — logic is composable, testable, and co-located.' },
+        { q: 'Why is Error Boundary still a class component? Can\'t we use hooks?', type:'deep', heat:2, a:'Error Boundaries use <code>getDerivedStateFromError</code> and <code>componentDidCatch</code> — these catch errors during the render phase. Hooks run inside render, so a hook catching a render error would itself be caught by the same error. React\'s reconciler has no functional equivalent hook for intercepting render-phase errors. Use the <code>react-error-boundary</code> package which wraps the class pattern cleanly.' },
+      ]},
+      { title: 'Performance', questions: [
+        { q: 'What is React.memo and when does it help?', type:'core', heat:3, a:"Skips re-rendering if props haven't changed (shallow comparison). Useful for expensive components with stable props. Pair with <code>useCallback</code> for callback props. Useless if props change every render — adds wasted comparison cost." },
+        { q: 'What causes unnecessary re-renders and how do you fix them?', type:'tricky', heat:3, a:'Causes: new object/array/function references on each render, context value changes, parent re-rendering. Fixes: <code>useMemo</code> for objects/arrays, <code>useCallback</code> for functions, <code>React.memo</code> on child, move state down.' },
+        { q: 'What is the key prop and why is it important in lists?', type:'tricky', heat:3, a:'Keys help React identify which items changed in reconciliation. Without stable keys, React may reuse wrong DOM nodes causing bugs. Never use array index as key for lists that can reorder or filter.' },
+      ]},
+      { title: 'Patterns & Advanced', questions: [
+        { q: 'What are controlled vs uncontrolled components?', type:'core', heat:3, a:'Controlled: value driven by React state — React is source of truth. <code>&lt;input value={val} onChange={setVal}&gt;</code>. Uncontrolled: DOM manages its own state via <code>ref</code>. Controlled preferred — easier to validate and sync.' },
+        { q: 'What is forwardRef and when do you use it?', type:'core', heat:3, a:"By default, refs cannot be passed to child components as props. <code>forwardRef</code> wraps a component to accept a ref from its parent. Use when: building reusable input/button components where the parent needs DOM access, integrating with animation libraries, or exposing imperative methods via <code>useImperativeHandle</code>. In React 19, refs are now plain props — <code>forwardRef</code> is no longer needed." },
+        { q: 'What are custom hooks and why are they useful?', type:'core', heat:3, a:'Functions starting with <code>use</code> that encapsulate reusable stateful logic. Extract <code>useState</code>/<code>useEffect</code> into testable, shareable units. Examples: <code>useDebounce</code>, <code>useFetch</code>, <code>useIntersectionObserver</code>.' },
+        { q: 'What are Error Boundaries?', type:'core', heat:2, a:'Class components that catch JS errors in their child tree during render, preventing the whole app from crashing. Implement <code>componentDidCatch</code> and <code>getDerivedStateFromError</code>. Use <code>react-error-boundary</code> package for a clean functional API on top.' },
+      ]},
+    ]
+  },
+
+  next: {
+    color: '#9b8af4',
+    sections: [
+      { title: 'Fundamentals & Routing', questions: [
+        { q: 'What is Next.js and how does it differ from plain React?', type:'core', heat:3, a:'React is a UI library. Next.js is a full-stack framework adding: file-based routing, SSR/SSG/ISR, API routes, image/font optimization, and a production-ready build system. No manual Webpack/Babel/router setup needed.', router:'both' },
+        { q: 'How does file-based routing work?', type:'core', heat:3, router:'both', dual:{pages:'Files in <code>pages/</code> become routes. <code>pages/about.js</code> → <code>/about</code>. <code>pages/blog/[slug].js</code> → <code>/blog/:slug</code>. <code>pages/api/</code> becomes API routes.', app:'Folders in <code>app/</code> are route segments. <code>page.tsx</code> defines the page. <code>app/about/page.tsx</code> → <code>/about</code>. Layouts, loading, error files are co-located.'} },
+        { q: 'What are layouts and how do they work?', type:'core', heat:3, router:'both', dual:{pages:'No built-in system. Wrap pages in a <code>&lt;Layout&gt;</code> in <code>_app.js</code>, or export a <code>getLayout</code> function per page.', app:'First-class feature. <code>layout.tsx</code> wraps all pages in that segment. Layouts persist across navigation (don\'t re-mount), can be nested, are Server Components by default.'} },
+        { q: 'What are loading.tsx and error.tsx in App Router?', type:'core', heat:2, router:'app', a:'<code>loading.tsx</code> auto-wraps the page in a <code>&lt;Suspense&gt;</code> boundary — shown while async data loads. <code>error.tsx</code> is an Error Boundary for that route segment. Replaces manual setup from Pages Router.' },
+      ]},
+      { title: 'Data Fetching', questions: [
+        { q: 'How do you fetch data at build time (SSG)?', type:'core', heat:3, router:'both', dual:{pages:'Export <code>getStaticProps</code> from the page. Runs at build time, returns <code>{ props }</code>. For dynamic routes, also export <code>getStaticPaths</code> with a <code>fallback</code> strategy.', app:'Make Server Component async and <code>await fetch(url, { cache: "force-cache" })</code>. Export <code>generateStaticParams()</code> for dynamic routes — replaces <code>getStaticPaths</code>.'} },
+        { q: 'How do you fetch data per request (SSR)?', type:'core', heat:3, router:'both', dual:{pages:'Export <code>getServerSideProps</code>. Runs on every request. Has access to <code>req</code>, <code>res</code>, <code>params</code>. Slower than SSG but always fresh.', app:'<code>await fetch(url, { cache: "no-store" })</code> or <code>export const dynamic = "force-dynamic"</code>. Accessing <code>cookies()</code>, <code>headers()</code>, or <code>searchParams</code> also auto-opts into dynamic rendering.'} },
+        { q: 'What is ISR and how do you implement it?', type:'core', heat:3, router:'both', dual:{pages:'Add <code>revalidate</code> to <code>getStaticProps</code>: <code>return { props, revalidate: 60 }</code>. Served as static, regenerated in background after 60s on new request.', app:'<code>await fetch(url, { next: { revalidate: 60 } })</code>. Can set at fetch or page level. On-demand: <code>revalidatePath("/blog")</code> or <code>revalidateTag("posts")</code> in Server Actions.'} },
+        { q: 'How do you pass data between Server and Client Components?', type:'tricky', heat:3, router:'app', a:'Server Components can pass serializable data (strings, numbers, plain objects, arrays) as props. Cannot pass functions, class instances, or non-serializable values. Fetch in Server Component, pass result as props to Client Component.' },
+      ]},
+      { title: 'Performance & Architecture', questions: [
+        { q: 'What is the difference between Server and Client Components?', type:'core', heat:3, router:'app', a:'Server Components: run only on server, zero JS to browser, can access DB/filesystem directly, cannot use hooks or browser APIs. Client Components (<code>"use client"</code>): run on both server (initial HTML) and client (interactivity), can use hooks/events, code IS in the JS bundle. Push "use client" as far down the tree as possible.' },
+        { q: 'What causes hydration errors?', type:'tricky', heat:3, router:'both', a:"Occurs when server-rendered HTML doesn't match client render. Causes: <code>typeof window</code> checks without guards, dates/random values differing between server/client, browser extensions modifying DOM, incorrect nesting like <code>&lt;p&gt;</code> inside <code>&lt;p&gt;</code>. Fix: wrap client-only code in <code>useEffect</code>." },
+        { q: 'What are Server Actions?', type:'core', heat:2, router:'app', a:'Functions marked <code>"use server"</code> running exclusively on server. Called from Client Components — Next.js auto-creates a POST endpoint. Replaces many API route use cases. Use API routes when: you need a public endpoint for external services or mobile apps.' },
+        { q: 'How do you add SEO metadata?', type:'core', heat:2, router:'both', dual:{pages:'Use <code>next/head</code>: <code>&lt;Head&gt;&lt;title&gt;Page&lt;/title&gt;&lt;/Head&gt;</code> inside page. For OG tags, generate values in <code>getServerSideProps</code> and pass as props.', app:'Export <code>metadata</code> object or async <code>generateMetadata()</code> from any <code>page.tsx</code> or <code>layout.tsx</code>. Handles Open Graph, Twitter cards, canonical URLs natively. Next.js merges metadata up the tree.'} },
+        { q: 'How does Next.js handle environment variables?', type:'core', heat:2, router:'both', a:'Server-only: any var in <code>.env</code>. Client-exposed: prefix <code>NEXT_PUBLIC_</code> — inlined at build time. Never put secrets in <code>NEXT_PUBLIC_</code>. File priority: <code>.env.local</code> > <code>.env.production/.env.development</code> > <code>.env</code>.' },
+      ]},
+    ]
+  },
+
+  hooks: {
+    color: '#f06292',
+    sections: [
+      { title: 'State Hooks', questions: [
+        { q: 'useState — store and update a value.', type:'everyday', heat:3, a:'The most fundamental hook. Gives you a value and a setter. Calling the setter triggers a re-render. Never mutate state directly. Use functional form <code>prev =&gt;</code> when new state depends on old state.<br><br><code>const [count, setCount] = useState(0)</code><br><code>setCount(prev =&gt; prev + 1)</code><br><br>Tip: For objects, always spread: <code>setUser(prev =&gt; ({ ...prev, name: "Dhruv" }))</code>' },
+        { q: 'useReducer — complex state with multiple actions.', type:'sometimes', heat:2, a:'Better than useState when multiple related state values, or transitions follow named patterns (like Redux). Keeps update logic in one testable place.<br><br><code>const [state, dispatch] = useReducer(reducer, initialState)</code><br><code>dispatch({ type: "increment" })</code>' },
+      ]},
+      { title: 'Ref Hooks', questions: [
+        { q: "useRef — mutable value that doesn't trigger re-renders.", type:'everyday', heat:3, a:'Two main uses: (1) accessing a DOM element directly, (2) storing a value that persists across renders without causing re-renders. Changing <code>ref.current</code> does NOT re-render — use <code>useState</code> if UI needs to update.<br><br><code>const inputRef = useRef(null)</code><br><code>&lt;input ref={inputRef} /&gt;</code><br><code>inputRef.current.focus()</code>' },
+        { q: "useImperativeHandle — customize what a parent's ref sees.", type:'rarely', heat:1, a:'Used with <code>forwardRef</code>. Exposes only specific methods to the parent ref instead of the raw DOM node. Only use when building component libraries needing fine-grained ref control.' },
+      ]},
+      { title: 'Effect Hooks', questions: [
+        { q: 'useEffect — run side effects after render.', type:'everyday', heat:3, a:"Runs after browser paints. Use for: data fetching, subscriptions, timers. No array = every render. Empty array = once on mount. With deps = when deps change. Return cleanup function for subscriptions/timers.<br><br>Most common bug: missing dependencies causing stale closures. ESLint's exhaustive-deps catches this." },
+        { q: 'useLayoutEffect — like useEffect but fires before paint.', type:'rarely', heat:1, a:'Runs synchronously after DOM mutations but before paint — user never sees intermediate state. Use when: measuring DOM elements or synchronous DOM changes that would flicker with <code>useEffect</code>. Prefer <code>useEffect</code> almost always.' },
+        { q: 'useInsertionEffect — for CSS-in-JS libraries only.', type:'rarely', heat:1, a:"Fires before any DOM mutations are read. Only for CSS-in-JS library authors inserting style rules before layout. If you're using it in app code, you're probably doing something wrong." },
+      ]},
+      { title: 'Performance Hooks', questions: [
+        { q: 'useMemo — cache an expensive computed value.', type:'sometimes', heat:3, a:'Memoizes a calculation result. Skips recomputing if deps unchanged. Use for: genuinely expensive calculations, stable object/array references for memoized children.<br><br>Do NOT use everywhere — adds overhead. Profile first. Common misuse: wrapping every object in useMemo unnecessarily.' },
+        { q: 'useCallback — cache a function reference.', type:'sometimes', heat:3, a:"Returns a memoized function. Only useful combined with <code>React.memo</code> on the child — otherwise the function is a new reference every render causing child re-renders.<br><br>Tip: <code>useCallback</code> alone does nothing useful. It's a common misuse." },
+        { q: 'useTransition — mark state updates as non-urgent.', type:'sometimes', heat:2, a:'Tells React some updates are low priority — can be interrupted by urgent updates (like typing). Gives <code>isPending</code> flag for loading state. Great for tab switches, search results, slow list updates.' },
+        { q: 'useDeferredValue — defer updating a value.', type:'sometimes', heat:2, a:'Like <code>useTransition</code> but for values you don\'t control (props). React renders with old value first, updates when idle. Keep input fast while slow list filters in background.<br><br>Rule: <code>useDeferredValue</code> for props/context values. <code>useTransition</code> when you control the state update.' },
+      ]},
+      { title: 'Context & ID Hooks', questions: [
+        { q: 'useContext — read a value from the nearest Context provider.', type:'everyday', heat:3, a:'Any component can access context without prop drilling. Re-renders every consumer when context value changes. Best for: low-frequency globals (theme, auth user, language). Avoid for high-frequency state — use Zustand/Redux instead.' },
+        { q: 'useId — generate a stable unique ID for SSR.', type:'sometimes', heat:1, a:'Same ID on server and client — no hydration mismatch. Use for linking form labels to inputs (<code>htmlFor</code>/<code>id</code>), ARIA attributes. Do not use for list keys. Before this, <code>Math.random()</code> caused hydration errors.' },
+      ]},
+      { title: 'React 19 — New Hooks', questions: [
+        { q: 'use() — read a Promise or Context inside render.', type:'new', heat:2, a:'New in React 19. Unlike other hooks, <code>use</code> can be called conditionally. Suspends the component until the Promise resolves. Works with Suspense boundaries. Replaces many <code>useEffect</code>-based fetching patterns.<br><br><code>const user = use(userPromise)  // suspends until resolved</code>' },
+        { q: 'useFormStatus — know if parent form is submitting.', type:'new', heat:2, a:'Returns status of nearest parent <code>&lt;form&gt;</code>. Imported from <code>react-dom</code> (not <code>react</code>). Must be inside a child of the form. Perfect with Next.js Server Actions for disabling buttons during submission.' },
+        { q: 'useActionState — manage state from a form action.', type:'new', heat:2, a:'Renamed from <code>useFormState</code> in React 19. Lets you read the return value of a Server Action and track its pending state. Use for form validation errors, success states, and loading indicators.' },
+        { q: 'useOptimistic — show optimistic UI before server responds.', type:'new', heat:2, a:'Immediately shows expected result of a mutation while server request is in flight, auto-reverts if it fails. Makes apps feel instant. Great for likes, cart additions, todo toggles. Pairs perfectly with Server Actions.' },
+      ]},
+    ]
+  },
+
+  web: {
+    color: '#34d399',
+    sections: [
+      { title: 'Browser Storage', questions: [
+        {
+          q: 'What is the difference between localStorage, sessionStorage, and cookies?',
+          type:'core', heat:3,
+          a:'All three store data client-side but differ in lifetime, size, and whether they are sent to the server automatically.<br><br><table class="atbl"><tr><th>Feature</th><th>localStorage</th><th>sessionStorage</th><th>Cookie</th></tr><tr><td><strong>Lifetime</strong></td><td>Until cleared</td><td>Tab close</td><td>Configurable</td></tr><tr><td><strong>Size</strong></td><td>~5–10 MB</td><td>~5–10 MB</td><td>~4 KB</td></tr><tr><td><strong>Sent to server?</strong></td><td>No</td><td>No</td><td>Yes, always</td></tr><tr><td><strong>JS access</strong></td><td>Yes</td><td>Yes</td><td>Yes (unless HttpOnly)</td></tr></table><div class="tip-green">&#x1F4A1; Never store JWTs in localStorage — XSS can steal it. Use <code>HttpOnly</code> cookies so JavaScript cannot touch the token at all.</div>'
+        },
+        {
+          q: 'Why is localStorage synchronous and why does that matter?',
+          type:'tricky', heat:2,
+          a:'<code>localStorage</code> is a blocking, synchronous API — every read/write occupies the main thread until it completes. For large or frequent operations this can freeze the UI and drop frames.<div class="code-block">// Blocks main thread on every iteration\nfor (let i = 0; i &lt; 10000; i++) {\n  localStorage.setItem("key" + i, bigString); // bad\n}\n\n// Use IndexedDB for large/frequent writes — it is async\nconst db = await openDB("myDB", 1);\nawait db.put("store", bigData, "key"); // non-blocking</div><div class="tip-green">&#x1F4A1; localStorage only stores strings — always <code>JSON.stringify()</code> objects before saving and <code>JSON.parse()</code> when reading back.</div>'
+        },
+        {
+          q: 'Where should you store JWT tokens — localStorage or cookies?',
+          type:'deep', heat:3,
+          a:'<strong>HttpOnly cookies</strong> are significantly safer.<br><br><table class="atbl"><tr><th></th><th>localStorage</th><th>HttpOnly Cookie</th></tr><tr><td>XSS risk</td><td>High — any JS can read it</td><td>None — JS cannot access it</td></tr><tr><td>CSRF risk</td><td>None</td><td>Yes — use SameSite=Lax</td></tr></table><div class="code-block">Set-Cookie: token=eyJhb...;\n  HttpOnly;        // JS cannot read it\n  Secure;          // HTTPS only\n  SameSite=Lax;    // blocks CSRF on cross-site POST\n  Max-Age=3600</div>'
+        },
+      ]},
+      { title: 'Caching & Service Workers', questions: [
+        {
+          q: 'How does browser caching work? Explain Cache-Control headers.',
+          type:'core', heat:3,
+          a:'The server controls caching via the <code>Cache-Control</code> response header. The browser stores a copy and skips re-downloading until the cache expires.<div class="code-block">// Cache for 1 hour, serve stale while revalidating in background\nCache-Control: max-age=3600, stale-while-revalidate=86400\n\n// Never cache (login pages, sensitive API responses)\nCache-Control: no-store\n\n// Cache forever — use with content-hashed filenames\nCache-Control: public, max-age=31536000, immutable</div><div class="tip-green">&#x1F4A1; Best pattern: serve HTML with <code>no-cache</code>, serve JS/CSS with hashed filenames + <code>immutable</code>. Hash changes on every deploy so the URL changes — cache is automatically busted.</div>'
+        },
+        {
+          q: 'What is a Service Worker and how does it enable offline caching?',
+          type:'deep', heat:2,
+          a:'A Service Worker runs in a background thread separate from the page. It acts as a programmable network proxy — intercepting requests and serving from a cache.<div class="code-block">// sw.js — cache app shell on install\nself.addEventListener("install", event => {\n  event.waitUntil(\n    caches.open("v1").then(cache =>\n      cache.addAll(["/", "/app.js", "/style.css"])\n    )\n  );\n});\n\n// Fetch: cache-first, fallback to network\nself.addEventListener("fetch", event => {\n  event.respondWith(\n    caches.match(event.request)\n      .then(cached => cached || fetch(event.request))\n  );\n});</div><div class="tip-green">&#x1F4A1; Service Workers only work on HTTPS (or localhost) and cannot access the DOM. They are the backbone of Progressive Web Apps (PWAs).</div>'
+        },
+      ]},
+      { title: 'Real-time & Threading', questions: [
+        {
+          q: 'What is a WebSocket? When do you use it vs HTTP polling vs SSE?',
+          type:'core', heat:3,
+          a:'WebSocket is a full-duplex protocol over a single TCP connection. Unlike HTTP, the server can push data to the client at any time without being asked.<div class="code-block">const ws = new WebSocket("wss://example.com/chat");\nws.onopen    = () => ws.send("Hello!");\nws.onmessage = e => console.log("Got:", e.data);\nws.onclose   = () => console.log("Closed");</div><br><table class="atbl"><tr><th>Method</th><th>Direction</th><th>Use for</th></tr><tr><td>HTTP polling</td><td>Client → Server (repeated)</td><td>Simple, infrequent updates</td></tr><tr><td>SSE</td><td>Server → Client only</td><td>Live feeds, notifications</td></tr><tr><td>WebSocket</td><td>Both directions</td><td>Chat, games, collaboration</td></tr></table><div class="tip-green">&#x1F4A1; Use SSE when you only need one-way server push — simpler to set up and works over standard HTTP/2.</div>'
+        },
+        {
+          q: 'What is a Web Worker? How is it different from a Service Worker?',
+          type:'core', heat:2,
+          a:'A Web Worker runs JS in a background thread, preventing heavy computation from freezing the UI.<div class="code-block">// main.js\nconst worker = new Worker("worker.js");\nworker.postMessage({ data: bigArray });\nworker.onmessage = e => console.log("Result:", e.data);\n\n// worker.js\nself.onmessage = e => {\n  const result = heavyComputation(e.data.data);\n  self.postMessage(result);\n};</div><br><table class="atbl"><tr><th></th><th>Web Worker</th><th>Service Worker</th></tr><tr><td>Purpose</td><td>Offload computation</td><td>Network proxy, caching</td></tr><tr><td>Lifetime</td><td>While page is open</td><td>Can outlive the page</td></tr><tr><td>DOM access</td><td>No</td><td>No</td></tr></table>'
+        },
+      ]},
+      { title: 'DNS & HTTP', questions: [
+        {
+          q: 'What happens when you type a URL in the browser? Walk through DNS.',
+          type:'core', heat:3,
+          a:'<strong>1. Browser cache</strong> — checks if IP is already known.<br><strong>2. OS / hosts file</strong> — checks local system DNS cache.<br><strong>3. Recursive resolver</strong> — ISP or 8.8.8.8 asks on your behalf.<br><strong>4. Root nameserver</strong> — directs to the right TLD server.<br><strong>5. TLD nameserver</strong> — directs to the domain\'s authoritative server.<br><strong>6. Authoritative nameserver</strong> — returns the IP address.<br><strong>7. TCP connection</strong> — browser connects to IP on port 80/443.<br><strong>8. TLS handshake</strong> — certificates exchanged, encrypted tunnel established.<br><strong>9. HTTP request</strong> — browser sends GET, server responds with HTML.<br><strong>10. Rendering</strong> — DOM → CSSOM → Layout → Paint.<div class="tip-green">&#x1F4A1; <code>&lt;link rel="preconnect" href="https://api.example.com"&gt;</code> triggers DNS + TCP + TLS early, saving 100–300ms later.</div>'
+        },
+        {
+          q: 'What is the difference between HTTP and HTTPS? What is TLS?',
+          type:'core', heat:3,
+          a:'HTTP sends data in plain text — anyone on the network can read or modify it. HTTPS = HTTP + <strong>TLS (Transport Layer Security)</strong> which encrypts the connection.<br><br><strong>TLS provides three things:</strong><br>• <strong>Encryption</strong> — data is unreadable in transit<br>• <strong>Authentication</strong> — server proves identity via CA-signed certificate<br>• <strong>Integrity</strong> — tampering is detected and rejected<div class="tip-green">&#x1F4A1; HTTP/2 requires HTTPS. The <code>Strict-Transport-Security</code> header (HSTS) forces browsers to always use HTTPS even if users type http://</div>'
+        },
+        {
+          q: 'What is the difference between HTTP/1.1, HTTP/2, and HTTP/3?',
+          type:'tricky', heat:2,
+          a:'<table class="atbl"><tr><th>Feature</th><th>HTTP/1.1</th><th>HTTP/2</th><th>HTTP/3</th></tr><tr><td>Parallelism</td><td>6 connections/domain</td><td>Multiplexing over 1 TCP connection</td><td>Multiplexing over QUIC (UDP)</td></tr><tr><td>Header compression</td><td>None</td><td>HPACK</td><td>QPACK</td></tr><tr><td>HOL blocking</td><td>Yes</td><td>Reduced</td><td>Eliminated</td></tr></table><div class="tip-green">&#x1F4A1; With HTTP/2, bundling all JS into one file matters less — parallel loading is efficient. But code splitting still helps for cache granularity.</div>'
+        },
+      ]},
+      { title: 'Security', questions: [
+        {
+          q: 'What is XSS and how do you prevent it?',
+          type:'core', heat:3,
+          a:'XSS (Cross-Site Scripting) is when an attacker injects malicious JS into your page. Other users execute it — stealing cookies, capturing keystrokes, or redirecting them.<div class="code-block">// VULNERABLE\ndiv.innerHTML = userInput;\neval(userInput);\n\n// SAFE\ndiv.textContent = userInput;                  // never executes as HTML\ndiv.innerHTML = DOMPurify.sanitize(input);    // if HTML is required</div><div class="tip-green">&#x1F4A1; Three variants: Stored (in DB), Reflected (URL params), DOM-based (no server). A Content Security Policy (CSP) header mitigates all three by restricting which scripts can run.</div>'
+        },
+        {
+          q: 'What is CORS and why do browsers enforce it?',
+          type:'core', heat:3,
+          a:'CORS = Cross-Origin Resource Sharing. Browsers block JS from reading responses from a different origin (protocol + domain + port) — the Same-Origin Policy. Without it a malicious site could call your bank\'s API with your cookies.<div class="code-block">// Server must opt in with response headers\nAccess-Control-Allow-Origin: https://yourapp.com\nAccess-Control-Allow-Methods: GET, POST, PUT\nAccess-Control-Allow-Credentials: true   // needed for cookies</div><div class="tip-green">&#x1F4A1; CORS is enforced by the <em>browser</em>, not the server. Server-to-server calls have no CORS restrictions — that\'s why a backend proxy solves frontend CORS errors.</div>'
+        },
+        {
+          q: 'What is CSRF and how do you defend against it?',
+          type:'core', heat:3,
+          a:'CSRF tricks a logged-in user\'s browser into making unintended requests to your site. Since browsers auto-attach cookies, the server cannot tell the difference.<br><br><strong>Attack:</strong> user logs into bank.com → visits evil.com → evil.com loads <code>&lt;img src="bank.com/transfer?to=hacker"&gt;</code> → browser sends the GET with bank cookies → money gone.<br><br><strong>Defenses:</strong><br>1. <code>SameSite=Lax</code> on cookies — blocks cross-site POST<br>2. CSRF tokens — secret per-session value verified server-side<br>3. Check <code>Origin</code> / <code>Referer</code> headers<div class="tip-green">&#x1F4A1; <code>SameSite=Lax</code> is now the browser default. It blocks cross-site POST while still allowing cookies on normal link clicks.</div>'
+        },
+      ]},
+      { title: 'Performance', questions: [
+        {
+          q: 'What are Core Web Vitals and why do they matter?',
+          type:'core', heat:3,
+          a:'Google\'s real-user metrics that affect both UX and SEO rankings.<br><br><table class="atbl"><tr><th>Metric</th><th>Measures</th><th>Good target</th></tr><tr><td><strong>LCP</strong></td><td>Largest Contentful Paint — main content visible</td><td>&lt; 2.5s</td></tr><tr><td><strong>CLS</strong></td><td>Cumulative Layout Shift — visual stability</td><td>&lt; 0.1</td></tr><tr><td><strong>INP</strong></td><td>Interaction to Next Paint — responsiveness</td><td>&lt; 200ms</td></tr></table><div class="tip-green">&#x1F4A1; LCP: preload hero image + CDN. CLS: always set width/height on images. INP: move heavy work to Web Workers, avoid long tasks on main thread.</div>'
+        },
+        {
+          q: 'What is lazy loading and code splitting?',
+          type:'core', heat:3,
+          a:'<strong>Code splitting</strong> breaks JS bundles into smaller chunks loaded on demand. <strong>Lazy loading</strong> defers a chunk until the user navigates to that route.<div class="code-block">// React — dynamic import creates a separate bundle chunk\nconst Dashboard = lazy(() => import("./Dashboard"));\n\nfunction App() {\n  return (\n    &lt;Suspense fallback={&lt;Spinner /&gt;}&gt;\n      &lt;Dashboard /&gt;\n    &lt;/Suspense&gt;\n  );\n}\n\n// Images — native browser lazy loading\n&lt;img src="photo.jpg" loading="lazy" width="800" height="400" /&gt;</div><div class="tip-green">&#x1F4A1; Tree shaking removes unused exports. Requires ES modules (<code>import/export</code>) — CommonJS <code>require()</code> cannot be statically analyzed so tree shaking does not work.</div>'
+        },
+        {
+          q: 'What is the difference between debounce and throttle?',
+          type:'core', heat:3,
+          a:'Both limit function call frequency but with different strategies.<br><br><strong>Debounce</strong> — fires only after N ms of silence. Best for: search inputs, auto-save.<br><strong>Throttle</strong> — fires at most once per N ms. Best for: scroll handlers, resize events.<div class="code-block">function debounce(fn, ms) {\n  let timer;\n  return function(...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn.apply(this, args), ms);\n  };\n}\n\nfunction throttle(fn, ms) {\n  let last = 0;\n  return function(...args) {\n    const now = Date.now();\n    if (now - last >= ms) { last = now; fn.apply(this, args); }\n  };\n}</div>'
+        },
+      ]},
+      { title: 'SEO & Accessibility', questions: [
+        {
+          q: 'What meta tags matter for SEO and what are Open Graph tags?',
+          type:'core', heat:3,
+          a:'SEO meta tags tell search engines about your page. Open Graph tags control how links look when shared on social platforms.<div class="code-block">&lt;title&gt;Page Title — under 60 chars&lt;/title&gt;\n&lt;meta name="description" content="Max 150 chars" /&gt;\n&lt;link rel="canonical" href="https://example.com/page" /&gt;\n\n&lt;!-- Open Graph — controls social share previews --&gt;\n&lt;meta property="og:title"       content="Article Title" /&gt;\n&lt;meta property="og:description" content="Summary..." /&gt;\n&lt;meta property="og:image"       content="https://example.com/1200x630.jpg" /&gt;\n&lt;meta property="og:url"         content="https://example.com/article" /&gt;\n&lt;meta name="twitter:card"       content="summary_large_image" /&gt;</div><div class="tip-green">&#x1F4A1; OG image must be an absolute URL. Recommended size: 1200×630px. Platforms cache images heavily — append <code>?v=2</code> to bust the cache after updates.</div>'
+        },
+        {
+          q: 'Why is SSR better for SEO than CSR? Compare SSR, CSR, SSG, ISR.',
+          type:'core', heat:3,
+          a:'CSR sends an empty HTML shell — crawlers may see nothing if they do not fully run JS. SSR renders full HTML on every request — crawlers immediately see content.<br><br><table class="atbl"><tr><th>Strategy</th><th>HTML on arrival</th><th>SEO</th><th>Best for</th></tr><tr><td>CSR</td><td>Empty shell</td><td>Risky</td><td>Dashboards, auth apps</td></tr><tr><td>SSR</td><td>Full per-request</td><td>Great</td><td>Dynamic / e-commerce</td></tr><tr><td>SSG</td><td>Pre-built</td><td>Best</td><td>Blogs, docs, marketing</td></tr><tr><td>ISR</td><td>Pre-built + revalidate</td><td>Great</td><td>Mostly-static + fresh</td></tr></table>'
+        },
+        {
+          q: 'What is ARIA and how do you make a site keyboard accessible?',
+          type:'core', heat:2,
+          a:'ARIA attributes convey semantic meaning to screen readers when native HTML is not enough.<div class="code-block">&lt;!-- Bad: div has no keyboard or semantic support --&gt;\n&lt;div onclick="submit()"&gt;Submit&lt;/div&gt;\n\n&lt;!-- Good: native button works out of the box --&gt;\n&lt;button onclick="submit()"&gt;Submit&lt;/button&gt;\n\n&lt;!-- ARIA for custom widgets --&gt;\n&lt;div role="dialog" aria-labelledby="title" aria-modal="true"&gt;\n  &lt;h2 id="title"&gt;Confirm Delete&lt;/h2&gt;\n&lt;/div&gt;\n\n&lt;!-- Show focus only for keyboard users --&gt;\n&lt;style&gt;\n  :focus-visible { outline: 2px solid #7c6af7; outline-offset: 3px; }\n  button:focus:not(:focus-visible) { outline: none; }\n&lt;/style&gt;</div><div class="tip-green">&#x1F4A1; Golden rule: use the correct native HTML element first. A real <code>&lt;button&gt;</code> is always better than <code>&lt;div role="button"&gt;</code> — keyboard support and semantics come for free.</div>'
+        },
+      ]},
+      { title: 'APIs & Bundler', questions: [
+        {
+          q: 'What is the difference between REST and GraphQL?',
+          type:'core', heat:3,
+          a:'<table class="atbl"><tr><th>Feature</th><th>REST</th><th>GraphQL</th></tr><tr><td>Endpoints</td><td>Many — one per resource</td><td>Single /graphql</td></tr><tr><td>Response shape</td><td>Fixed by server</td><td>Client picks exact fields</td></tr><tr><td>Over-fetching</td><td>Common</td><td>Eliminated</td></tr><tr><td>HTTP caching</td><td>Native (GET cacheable)</td><td>Complex — needs Apollo</td></tr></table><div class="code-block">// GraphQL — client specifies exactly what it needs\nquery {\n  user(id: "123") {\n    name\n    avatarUrl\n    recentPosts(limit: 3) { title }\n  }\n}</div><div class="tip-green">&#x1F4A1; REST is simpler with better native caching. GraphQL shines when multiple clients (web + mobile) need different data shapes from the same backend.</div>'
+        },
+        {
+          q: 'How do you handle API errors and loading states properly?',
+          type:'core', heat:3,
+          a:'Every API call must handle three states: loading, success, and error. Never assume success.<div class="code-block">function useData(url) {\n  const [state, setState] = useState({\n    data: null, loading: true, error: null\n  });\n  useEffect(() => {\n    let cancelled = false;\n    fetch(url)\n      .then(res => {\n        if (!res.ok) throw new Error("HTTP " + res.status);\n        return res.json();\n      })\n      .then(data => {\n        if (!cancelled) setState({ data, loading: false, error: null });\n      })\n      .catch(err => {\n        if (!cancelled) setState({ data: null, loading: false, error: err });\n      });\n    return () => { cancelled = true; };\n  }, [url]);\n  return state;\n}</div><div class="tip-green">&#x1F4A1; Critical: <code>fetch()</code> only rejects on network errors — NOT on 4xx/5xx. Always check <code>res.ok</code> or a 500 response will resolve successfully.</div>'
+        },
+        {
+          q: 'What is Webpack? What is the difference between a Loader and a Plugin?',
+          type:'core', heat:3,
+          a:'Webpack is a module bundler — it traces dependencies across JS/CSS/images and outputs optimized files for the browser.<br><br><strong>Loaders</strong> transform individual files (per-module level):<div class="code-block">module: {\n  rules: [\n    { test: /\.tsx?$/,  use: "babel-loader" },   // TS → JS\n    { test: /\.scss$/,  use: ["style-loader", "css-loader", "sass-loader"] },\n  ]\n}</div><strong>Plugins</strong> operate on the entire build process:<div class="code-block">plugins: [\n  new HtmlWebpackPlugin({ template: "./index.html" }),\n  new MiniCssExtractPlugin({ filename: "[name].[contenthash].css" }),\n]</div><div class="tip-green">&#x1F4A1; Vite is now preferred for new projects — native ESM in dev (instant HMR), Rollup for production. Significantly faster startup than Webpack.</div>'
+        },
+        {
+          q: 'What is tree shaking and how does it work?',
+          type:'tricky', heat:2,
+          a:'Tree shaking removes unused exports from the bundle — "dead code elimination". Webpack statically analyzes ES module <code>import/export</code> statements and excludes anything never imported anywhere.<div class="code-block">// math.js\nexport const add      = (a, b) => a + b;\nexport const multiply = (a, b) => a * b; // never imported → removed\n\n// app.js\nimport { add } from "./math"; // only add makes it into the bundle</div><strong>Requirements:</strong><br>• ES Modules (<code>import/export</code>) — CommonJS (<code>require</code>) cannot be statically analyzed<br>• <code>"sideEffects": false</code> in package.json<br>• <code>mode: "production"</code> in Webpack<div class="tip-green">&#x1F4A1; CSS tree shaking: Tailwind JIT or PurgeCSS scan your HTML/JS and remove unused classes. Tailwind shrinks from 3MB+ to ~10KB in production.</div>'
+        },
+        {
+          q: 'How does frontend analytics work? What are the performance and privacy implications?',
+          type:'tricky', heat:2,
+          a:'Analytics tools (GA4, Mixpanel, Amplitude) inject a JS snippet that fires events to their servers when users interact with your page.<br><br><strong>Performance impact:</strong> Third-party scripts add 50–200ms to load time. Always load with <code>async</code> or defer via <code>requestIdleCallback</code>.<br><br><strong>Privacy:</strong> GDPR and CCPA require explicit consent before setting tracking cookies. Consider cookie-free alternatives like Plausible or Fathom — no consent banners needed.<div class="tip-green">&#x1F4A1; Add analytics domains to your CSP header — e.g. <code>script-src \'self\' https://www.googletagmanager.com</code> — or the scripts are silently blocked.</div>'
+        },
+      ]},
+    ]
+  }
+};
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+var activeTab = 'html';
+var activeFilter = 'all';
+var checked = {};
+try { checked = JSON.parse(localStorage.getItem('fip-checked') || '{}'); } catch(e) {}
+
+function saveChecked() {
+  try { localStorage.setItem('fip-checked', JSON.stringify(checked)); } catch(e) {}
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
+function heatDots(n, color) {
+  return [1,2,3].map(function(i) {
+    return '<div class="heat-dot" style="background:' + (i<=n ? color : '#2a2a32') + '"></div>';
+  }).join('');
+}
+
+function badge(type) {
+  var map = { core:'core', tricky:'tricky', deep:'deep', everyday:'everyday', sometimes:'sometimes', rarely:'rarely', new:'new' };
+  return '<span class="badge badge-' + type + '">' + (map[type]||type) + '</span>';
+}
+
+function routerBadge(r) {
+  if (!r) return '';
+  var map = { both:'both', app:'app router', pages:'pages router' };
+  return '<span class="router-badge rb-' + r + '">' + map[r] + '</span>';
+}
+
+function chevronSVG() {
+  return '<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4,6 8,10 12,6"/></svg>';
+}
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function buildGlobalIndex() {
+  var idx = 0;
+  var map = [];
+  DB[activeTab].sections.forEach(function(sec) {
+    sec.questions.forEach(function(q) {
+      map.push({ q:q, idx:idx });
+      idx++;
+    });
+  });
+  return map;
+}
+
+function render() {
+  var color = DB[activeTab].color;
+  var flatMap = buildGlobalIndex();
+  var all = flatMap.map(function(m) { return m.q; });
+  var total = all.length;
+  var core   = all.filter(function(q) { return q.type==='core'||q.type==='everyday'; }).length;
+  var tricky = all.filter(function(q) { return q.type==='tricky'||q.type==='sometimes'; }).length;
+  var deep   = all.filter(function(q) { return q.type==='deep'||q.type==='rarely'||q.type==='new'; }).length;
+
+  document.getElementById('tab-stats').innerHTML =
+    '<div class="tstat"><div class="tstat-num">' + total + '</div><div class="tstat-label">Total</div></div>' +
+    '<div class="tstat"><div class="tstat-num" style="color:#7bc5ff">' + core + '</div><div class="tstat-label">Core</div></div>' +
+    '<div class="tstat"><div class="tstat-num" style="color:#ffb74d">' + tricky + '</div><div class="tstat-label">Tricky</div></div>' +
+    '<div class="tstat"><div class="tstat-num" style="color:#f06292">' + deep + '</div><div class="tstat-label">Deep / New</div></div>';
+
+  var gi = 0;
+  var html = '';
+
+  DB[activeTab].sections.forEach(function(sec) {
+    var secLen = sec.questions.length;
+    var filtered = sec.questions
+      .map(function(q, li) { return { q:q, gi:gi+li }; })
+      .filter(function(item) {
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'core')   return item.q.type==='core'||item.q.type==='everyday';
+        if (activeFilter === 'tricky') return item.q.type==='tricky'||item.q.type==='sometimes';
+        if (activeFilter === 'deep')   return item.q.type==='deep'||item.q.type==='rarely'||item.q.type==='new';
+        return item.q.type === activeFilter;
+      });
+
+    if (filtered.length) {
+      html += '<div class="section-label">' + sec.title + '</div><div class="q-list">';
+      filtered.forEach(function(item) {
+        var q = item.q;
+        var idx = item.gi;
+        var key = activeTab + idx;
+        var isDone = !!checked[key];
+        var answerHtml = '';
+        if (q.dual) {
+          answerHtml = (q.a ? '<p style="margin-bottom:10px;font-size:0.84rem;color:var(--text2);line-height:1.85">' + q.a + '</p>' : '') +
+            '<div class="dual-grid">' +
+            '<div class="dual-col"><div class="dual-col-title pages-title">Pages Router</div>' + q.dual.pages + '</div>' +
+            '<div class="dual-col"><div class="dual-col-title app-title">App Router</div>' + q.dual.app + '</div>' +
+            '</div>';
+        } else {
+          answerHtml = '<div class="q-answer">' + q.a + '</div>';
+        }
+        html +=
+          '<div class="q-card' + (isDone?' open':'') + '" id="qc-' + idx + '">' +
+            '<div class="q-header" onclick="toggleQ(' + idx + ')">' +
+              '<span class="q-num">#' + String(idx+1).padStart(2,'0') + '</span>' +
+              '<div class="done-btn' + (isDone?' checked':'') + '" onclick="toggleDone(event,' + idx + ')" title="Mark done">✓</div>' +
+              '<span class="q-text">' + q.q + '</span>' +
+              badge(q.type) +
+              routerBadge(q.router) +
+              '<div class="heat">' + heatDots(q.heat||2, color) + '</div>' +
+              chevronSVG() +
+            '</div>' +
+            '<div class="q-body">' + answerHtml + '</div>' +
+          '</div>';
+      });
+      html += '</div>';
+    }
+    gi += secLen;
+  });
+
+  if (!html) html = '<div class="empty">No questions match this filter.</div>';
+  document.getElementById('q-container').innerHTML = html;
+  updateGlobalStats();
+}
+
+function updateGlobalStats() {
+  var totalQ = 0, totalDone = 0;
+  Object.keys(DB).forEach(function(tab) {
+    var qs = DB[tab].sections.flatMap(function(s) { return s.questions; });
+    totalQ += qs.length;
+    qs.forEach(function(_, i) { if (checked[tab+i]) totalDone++; });
+  });
+  document.getElementById('total-q').textContent = totalQ;
+  document.getElementById('total-done').textContent = totalDone;
+  var pct = totalQ ? Math.round(totalDone/totalQ*100) : 0;
+  document.getElementById('global-progress').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+// ─── INTERACTIONS ─────────────────────────────────────────────────────────────
+function toggleQ(idx) {
+  var el = document.getElementById('qc-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function toggleDone(e, idx) {
+  e.stopPropagation();
+  var key = activeTab + idx;
+  checked[key] = !checked[key];
+  e.currentTarget.classList.toggle('checked', checked[key]);
+  saveChecked();
+  updateGlobalStats();
+}
+
+document.getElementById('nav-tabs').addEventListener('click', function(e) {
+  var btn = e.target.closest('.nav-tab');
+  if (!btn) return;
+  activeTab = btn.dataset.tab;
+  document.querySelectorAll('.nav-tab').forEach(function(t) { t.classList.remove('active'); });
+  btn.classList.add('active');
+  activeFilter = 'all';
+  document.querySelectorAll('.fbtn').forEach(function(b) { b.classList.toggle('on', b.dataset.f==='all'); });
+  render();
+});
+
+document.querySelector('.filter-bar').addEventListener('click', function(e) {
+  var btn = e.target.closest('.fbtn');
+  if (!btn) return;
+  activeFilter = btn.dataset.f;
+  document.querySelectorAll('.fbtn').forEach(function(b) { b.classList.toggle('on', b.dataset.f===activeFilter); });
+  render();
+});
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
