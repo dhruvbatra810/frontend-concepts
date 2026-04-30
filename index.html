@@ -23,10 +23,15 @@
   --html: #e8834a;
   --css: #2bb5a0;
   --js: #f0c832;
+  --ts: #3b82f6;
   --react: #61dafb;
   --next: #9b8af4;
   --hooks: #f06292;
   --web: #34d399;
+  --dom: #fb923c;
+  --perf: #a78bfa;
+  --render: #f472b6;
+  --resource: #22d3ee;
   --font-display: 'Syne', sans-serif;
   --font-body: 'DM Sans', sans-serif;
   --font-mono: 'DM Mono', monospace;
@@ -48,7 +53,7 @@ body {
 /* HEADER */
 .site-header {
   padding: 3rem 2rem 2rem;
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
   border-bottom: 1px solid var(--border);
 }
@@ -72,7 +77,7 @@ body {
 }
 .site-subtitle {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   color: var(--text3);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -135,7 +140,7 @@ body {
   backdrop-filter: blur(12px);
 }
 .nav-inner {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 0 2rem;
   display: flex;
@@ -145,9 +150,9 @@ body {
 }
 .nav-inner::-webkit-scrollbar { display: none; }
 .nav-tab {
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.1rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text3);
@@ -171,17 +176,22 @@ body {
 .nav-tab:hover { color: var(--text2); }
 .nav-tab.active { color: var(--text); }
 .nav-tab.active::after { transform: scaleX(1); }
-.nav-tab[data-tab="html"].active  { color: var(--html); }
-.nav-tab[data-tab="css"].active   { color: var(--css); }
-.nav-tab[data-tab="js"].active    { color: var(--js); }
-.nav-tab[data-tab="react"].active { color: var(--react); }
-.nav-tab[data-tab="next"].active  { color: var(--next); }
-.nav-tab[data-tab="hooks"].active { color: var(--hooks); }
-.nav-tab[data-tab="web"].active   { color: var(--web); }
+.nav-tab[data-tab="html"].active   { color: var(--html); }
+.nav-tab[data-tab="css"].active    { color: var(--css); }
+.nav-tab[data-tab="js"].active     { color: var(--js); }
+.nav-tab[data-tab="ts"].active     { color: var(--ts); }
+.nav-tab[data-tab="react"].active  { color: var(--react); }
+.nav-tab[data-tab="next"].active   { color: var(--next); }
+.nav-tab[data-tab="hooks"].active  { color: var(--hooks); }
+.nav-tab[data-tab="dom"].active    { color: var(--dom); }
+.nav-tab[data-tab="perf"].active   { color: var(--perf); }
+.nav-tab[data-tab="render"].active { color: var(--render); }
+.nav-tab[data-tab="resource"].active { color: var(--resource); }
+.nav-tab[data-tab="web"].active    { color: var(--web); }
 
 /* MAIN */
 .main {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 2rem;
 }
@@ -499,7 +509,7 @@ code {
   <div class="header-top">
     <div>
       <h1 class="site-title">Frontend<br>Interview Prep</h1>
-      <p class="site-subtitle">HTML · CSS · JS · React · Next.js · Hooks · Browser & Web</p>
+      <p class="site-subtitle">HTML · CSS · JS · TypeScript · React · Next.js · Hooks · DOM · Performance · Browser · Resource Hints · Web</p>
     </div>
     <div class="header-stats">
       <div class="hstat">
@@ -523,9 +533,14 @@ code {
     <button class="nav-tab active" data-tab="html">HTML</button>
     <button class="nav-tab" data-tab="css">CSS</button>
     <button class="nav-tab" data-tab="js">JavaScript</button>
+    <button class="nav-tab" data-tab="ts">TypeScript</button>
+    <button class="nav-tab" data-tab="dom">DOM</button>
     <button class="nav-tab" data-tab="react">React</button>
     <button class="nav-tab" data-tab="next">Next.js</button>
     <button class="nav-tab" data-tab="hooks">Hooks</button>
+    <button class="nav-tab" data-tab="perf">Perf &amp; Vitals</button>
+    <button class="nav-tab" data-tab="render">Browser Render</button>
+    <button class="nav-tab" data-tab="resource">Resource Hints</button>
     <button class="nav-tab" data-tab="web">Browser &amp; Web</button>
   </div>
 </nav>
@@ -559,7 +574,7 @@ var DB = {
         { q: 'What is the purpose of <code>alt</code> text on images?', type:'core', heat:2, a:'Text fallback for screen readers and when images fail to load. Decorative images use <code>alt=""</code>; informative images need descriptive alt text.' },
         { q: 'Why should CSS <code>&lt;link&gt;</code> be in <code>&lt;head&gt;</code> and JS use <code>defer</code>?', type:'tricky', heat:3, a:'CSS in <code>&lt;head&gt;</code> prevents FOUC. Scripts with <code>defer</code> download in parallel and execute after parsing — no blocking. Old advice was JS before <code>&lt;/body&gt;</code>; <code>defer</code> is the modern equivalent and strictly better.' },
         { q: 'What are <code>data-*</code> attributes?', type:'tricky', heat:2, a:'Custom HTML attributes for storing extra info. Accessible via <code>el.dataset.myValue</code> in JS. Great for E2E test selectors (<code>data-testid</code>) or small amounts of non-critical metadata.' },
-        { q: 'What are OG tags and why do they matter?', type:'core', heat:2, a:'Open Graph tags (<code>&lt;meta property="og:title"&gt;</code>, <code>og:image</code>, <code>og:description</code>) control how your page appears when shared on social media (Twitter, LinkedIn, WhatsApp). Without them, platforms guess — usually badly. Put them in <code>&lt;head&gt;</code>. In Next.js App Router, export a <code>metadata</code> object instead of writing them manually.' },
+        { q: 'What are OG tags and why do they matter?', type:'core', heat:2, a:'Open Graph tags (<code>&lt;meta property="og:title"&gt;</code>, <code>og:image</code>, <code>og:description</code>) control how your page appears when shared on social media. Without them, platforms guess — usually badly. In Next.js App Router, export a <code>metadata</code> object instead of writing them manually.' },
       ]},
     ]
   },
@@ -588,19 +603,61 @@ var DB = {
     color: '#f0c832',
     sections: [
       { title: 'Core Language', questions: [
-        { q: 'Explain closures with a practical use case.', type:'core', heat:3, a:'A closure remembers variables from its lexical scope even after the outer function returns. Uses: debounce, throttle, memoization, module pattern, private state, partial application.' },
-        { q: 'What is the event loop? Microtasks vs macrotasks?', type:'core', heat:3, a:'Microtasks (Promise callbacks, <code>queueMicrotask</code>) run before the next macrotask (setTimeout, setInterval, I/O). So <code>Promise.then</code> always runs before <code>setTimeout(..., 0)</code>.' },
-        { q: 'How does <code>this</code> work in JavaScript?', type:'tricky', heat:3, a:'Determined at call time. In methods: calling object. In regular functions: <code>undefined</code> (strict) or <code>window</code>. Arrow functions capture <code>this</code> lexically. <code>bind</code>/<code>call</code>/<code>apply</code> override it.' },
-        { q: 'What is hoisting?', type:'core', heat:3, a:'<code>var</code> is hoisted and initialized to <code>undefined</code>. <code>let</code>/<code>const</code> are hoisted but in Temporal Dead Zone — accessing before declaration throws ReferenceError. Function declarations are fully hoisted.' },
-        { q: 'What are Promises and async/await?', type:'core', heat:3, a:'Promise represents a future value. <code>async/await</code> is syntax sugar. <code>Promise.all</code> for parallel tasks, <code>Promise.allSettled</code> when you need all results, <code>Promise.race</code> for timeouts.' },
-        { q: 'What is == vs ===?', type:'core', heat:3, a:'<code>==</code> coerces types before comparing (<code>0 == "0"</code> → true). <code>===</code> checks value AND type — no coercion. Always prefer <code>===</code>. Classic: <code>null == undefined</code> → true, but <code>null === undefined</code> → false.' },
+        { q: 'What is the difference between var, let, and const?', type:'core', heat:3, a:'<code>var</code> is function-scoped and hoisted (declared but not initialized). <code>let</code> and <code>const</code> are block-scoped and not hoisted into use. <code>const</code> prevents reassignment but the object it points to can still be mutated. Use <code>const</code> by default, <code>let</code> when you need to reassign, avoid <code>var</code>.' },
+        { q: 'What is hoisting in JavaScript?', type:'core', heat:3, a:'JS moves declarations to the top of their scope during compilation. Function declarations are fully hoisted (callable before definition). <code>var</code> declarations are hoisted but initialized as <code>undefined</code>. <code>let</code>/<code>const</code> are hoisted but not initialized — accessing them before declaration throws a ReferenceError (temporal dead zone).' },
+        { q: 'What is the event loop and how does it work?', type:'core', heat:3, a:'JS is single-threaded. The event loop picks tasks from the callback queue and runs them on the call stack when it\'s empty. Microtasks (Promises, <code>queueMicrotask</code>) run before macrotasks (<code>setTimeout</code>, <code>setInterval</code>). Order: current call stack → all microtasks → one macrotask → repeat.' },
+        { q: 'What is the difference between == and ===?', type:'core', heat:3, a:'<code>==</code> does type coercion before comparing (<code>0 == \'0\'</code> is true). <code>===</code> checks both value and type strictly (<code>0 === \'0\'</code> is false). Always prefer <code>===</code> to avoid unexpected coercion bugs.' },
+        { q: 'What is closure?', type:'core', heat:3, a:'A closure is a function that retains access to its outer scope even after the outer function has returned. Useful for data privacy, factory functions, and memoization.' },
+        { q: 'Explain Promise.all vs Promise.allSettled.', type:'core', heat:3, a:'<code>Promise.all</code> fails fast — if any promise rejects, the whole thing rejects immediately. <code>Promise.allSettled</code> always waits for all promises and returns an array of results with status <code>\'fulfilled\'</code> or <code>\'rejected\'</code>. Use <code>allSettled</code> when you need all results regardless of failure.' },
+        { q: 'What is the difference between null and undefined?', type:'core', heat:3, a:'<code>undefined</code> means a variable has been declared but not assigned a value. <code>null</code> is an explicit assignment meaning "no value". <code>typeof undefined</code> is <code>\'undefined\'</code>; <code>typeof null</code> is <code>\'object\'</code> (a historical bug). Use <code>null</code> to intentionally reset a value.' },
+        { q: 'Explain prototypal inheritance.', type:'deep', heat:2, a:'Every JS object has an internal <code>[[Prototype]]</code> link to another object. When you access a property, JS walks up this prototype chain until it finds it or hits null. Classes in ES6 are syntactic sugar over this — they still use prototypes under the hood.' },
       ]},
-      { title: 'Async, DOM & Performance', questions: [
-        { q: 'What is debounce vs throttle? Implement debounce.', type:'core', heat:3, a:'Debounce: delays until N ms of inactivity — search input, resize. Throttle: limits to once per N ms — scroll events.<br><br><code>function debounce(fn, ms) { let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); }; }</code>' },
-        { q: 'Explain event delegation. Why is it useful?', type:'core', heat:3, a:'Single listener on a parent instead of many on children. Uses event bubbling. Good for dynamic lists. Memory efficient. Identify actual element via <code>e.target</code>.' },
-        { q: 'Difference between localStorage, sessionStorage, and cookies?', type:'core', heat:2, a:'<code>localStorage</code>: persists until cleared, 5MB, JS only. <code>sessionStorage</code>: cleared on tab close. Cookies: sent with every HTTP request, ~4KB, can be HttpOnly. Use cookies for auth tokens; localStorage for preferences.' },
-        { q: 'Explain call, apply, and bind.', type:'tricky', heat:2, a:'All set <code>this</code> explicitly. <code>call(ctx,a,b)</code> invokes immediately. <code>apply(ctx,[a,b])</code> invokes with array. <code>bind(ctx)</code> returns a new function — does not invoke. Use for callbacks, partial application.' },
-        { q: 'What are Web Workers?', type:'deep', heat:1, a:'Run JS in a background thread off the main thread. Use for CPU-heavy tasks (image processing, data parsing) that would block the UI. Communicate via <code>postMessage</code>. No DOM access.' },
+      { title: 'Functions & Performance', questions: [
+        { q: 'What is the difference between call, apply, and bind?', type:'tricky', heat:2, a:'All three control what <code>this</code> refers to. <code>call(thisArg, arg1, arg2)</code> invokes immediately with individual args. <code>apply(thisArg, [args])</code> invokes immediately with an array. <code>bind(thisArg)</code> returns a new function with <code>this</code> bound permanently — doesn\'t invoke immediately.' },
+        { q: 'What are WeakMap and WeakSet used for?', type:'deep', heat:1, a:'They hold weak references to objects — if nothing else references the object, it can be garbage collected even if it\'s in the WeakMap/WeakSet. Use cases: storing DOM element metadata, private class fields, caching without memory leaks. Unlike Map/Set, they\'re not iterable.' },
+        { q: 'What is debounce vs throttle?', type:'core', heat:3, a:'Debounce delays a function until a period of inactivity — e.g. fire API call only after user stops typing for 300ms. Throttle ensures a function runs at most once per interval — e.g. scroll handler fires at most every 100ms. Debounce = wait for calm. Throttle = rate limit.' },
+        { q: 'Explain deep copy vs shallow copy.', type:'tricky', heat:2, a:'Shallow copy duplicates top-level properties but nested objects are still shared references (spread, <code>Object.assign</code>). Deep copy duplicates everything recursively. Use <code>structuredClone()</code> (modern, recommended) or <code>JSON.parse(JSON.stringify())</code> — but the latter breaks on functions, dates, and undefined.' },
+        { q: 'What are generators?', type:'deep', heat:1, a:'Generators are functions that can pause and resume via <code>yield</code>. They return an iterator. Useful for lazy evaluation of infinite sequences, custom iterators, and async control flow. <code>function* gen() { yield 1; yield 2; }</code> — calling <code>.next()</code> advances it.' },
+      ]},
+    ]
+  },
+
+  ts: {
+    color: '#3b82f6',
+    sections: [
+      { title: 'Core TypeScript', questions: [
+        { q: 'Why is TypeScript preferred for production frontend apps?', type:'core', heat:3, a:'TypeScript adds static type checking, better editor autocomplete, and safer refactoring. It catches null/undefined errors at compile time. Strict mode enforces checks for nulls, unions, and component props — critical at scale.' },
+        { q: 'What are generics in TypeScript?', type:'core', heat:3, a:'Generics allow reusable, type-safe functions and components. Example: <code>function identity&lt;T&gt;(arg: T): T</code> returns the same type it receives. Used heavily in utility types, React components with typed props, and API response handlers.' },
+        { q: 'What are utility types? Name a few.', type:'core', heat:3, a:'Built-in types that transform other types: <code>Partial&lt;T&gt;</code> makes all props optional, <code>Required&lt;T&gt;</code> makes all required, <code>Readonly&lt;T&gt;</code> prevents mutation, <code>Pick&lt;T, K&gt;</code> selects specific keys, <code>Omit&lt;T, K&gt;</code> excludes keys, <code>Record&lt;K, V&gt;</code> maps keys to values.' },
+        { q: 'What is the difference between interface and type?', type:'core', heat:3, a:'Both define object shapes. Interfaces can be extended with <code>extends</code> and support declaration merging. Type aliases can represent unions, intersections, and primitives — more flexible. Use <code>interface</code> for class shapes and public APIs; <code>type</code> for unions and complex compositions.' },
+        { q: 'What is the difference between unknown and any?', type:'tricky', heat:3, a:'<code>any</code> disables type checking entirely. <code>unknown</code> is type-safe — you can assign anything to it, but must narrow the type before using it (<code>typeof</code>, <code>instanceof</code>, type guard). Prefer <code>unknown</code> over <code>any</code> for external values like API responses.' },
+      ]},
+      { title: 'Advanced Types', questions: [
+        { q: 'What are discriminated unions?', type:'tricky', heat:2, a:'Each union member has a common literal field (discriminant) TypeScript uses to narrow types. Example: <code>type Shape = { kind: \'circle\', radius: number } | { kind: \'rect\', width: number }</code>. In a switch on <code>kind</code>, TS knows exactly which shape you have.' },
+        { q: 'What is a type guard?', type:'tricky', heat:2, a:'A runtime check that narrows a type within a block. Built-in: <code>typeof</code>, <code>instanceof</code>. Custom: a function with return type <code>value is Type</code>. Example: <code>function isString(val: unknown): val is string { return typeof val === \'string\'; }</code>.' },
+        { q: 'What is the difference between as const and readonly?', type:'tricky', heat:2, a:'<code>as const</code> makes all values literal types and deeply readonly at the type level — useful for config objects and lookup maps. <code>readonly</code> on a property prevents reassignment at the type level but doesn\'t freeze the object at runtime.' },
+        { q: 'What are conditional types?', type:'deep', heat:2, a:'Types that resolve differently based on a condition: <code>T extends U ? X : Y</code>. Used in utility types like <code>NonNullable&lt;T&gt;</code>, <code>ReturnType&lt;T&gt;</code>, <code>Parameters&lt;T&gt;</code>. The <code>infer</code> keyword inside conditional types lets you extract type parts.' },
+        { q: 'How does TypeScript handle excess property checking?', type:'tricky', heat:2, a:'When assigning an object literal directly to a typed variable, TS checks for extra properties not in the type — catches typos. If you assign through an intermediate variable, the check is skipped. Workaround: use an index signature <code>[key: string]: unknown</code>.' },
+      ]},
+    ]
+  },
+
+  dom: {
+    color: '#fb923c',
+    sections: [
+      { title: 'DOM Fundamentals', questions: [
+        { q: 'What is the DOM?', type:'core', heat:3, a:'The Document Object Model is a tree representation of the HTML page that JavaScript can read and manipulate. Each HTML element is a node. DOM manipulation is expensive — changes can trigger reflow and repaint.' },
+        { q: 'What is the difference between reflow and repaint?', type:'tricky', heat:3, a:'Repaint happens when visual styles change (color, background) — moderate cost. Reflow happens when layout/geometry changes (size, position, DOM insertion) — expensive because the browser recalculates positions. Use <code>transform: translate()</code> instead of changing <code>top/left</code> to avoid reflow.' },
+        { q: 'What is event bubbling and delegation?', type:'core', heat:3, a:'Events bubble up through the parent chain to the root. Event delegation attaches one listener on a parent instead of many on children — efficient for dynamic lists. Check <code>event.target</code> inside the handler to identify the actual clicked element.' },
+        { q: 'What is the critical rendering path?', type:'deep', heat:2, a:'The sequence: DNS → TCP → HTML download → HTML parsing → CSSOM construction → Render Tree → Layout → Paint → Composite. CSS blocks rendering. JS blocks HTML parsing unless marked <code>defer</code> or <code>async</code>.' },
+        { q: 'What is the difference between innerHTML, textContent, and innerText?', type:'tricky', heat:3, a:'<code>innerHTML</code> parses and renders HTML — XSS risk with user input. <code>textContent</code> gets/sets raw text including hidden elements, no HTML parsing, fastest. <code>innerText</code> is CSS-aware and returns only visible text. Use <code>textContent</code> for user-generated content.' },
+      ]},
+      { title: 'Events & APIs', questions: [
+        { q: 'What is the difference between addEventListener and onclick?', type:'core', heat:2, a:'<code>onclick</code> is a property — assigning it overwrites any previous handler. <code>addEventListener</code> can attach multiple listeners and gives control over capture vs bubble phase. Always use <code>addEventListener</code> in production.' },
+        { q: 'Explain capture and bubble phases.', type:'tricky', heat:2, a:'Events travel in 3 phases: capture (top → target), target, bubble (target → top, default). <code>addEventListener</code>\'s 3rd argument controls phase — <code>true</code> = capture. <code>e.stopPropagation()</code> halts the event. <code>e.preventDefault()</code> prevents default browser behavior.' },
+        { q: 'What is MutationObserver?', type:'deep', heat:1, a:'An API to watch for DOM changes (attribute changes, child additions/removals, text changes) without polling. More efficient than <code>setInterval</code>-based watching. Used in animation libraries, rich text editors, infinite scroll.' },
+        { q: 'How does the browser construct the render tree?', type:'deep', heat:2, a:'It parses HTML into a DOM tree and CSS into a CSSOM tree, then combines them into a render tree — only visible nodes included (<code>display:none</code> excluded, <code>visibility:hidden</code> included). Then layout calculates positions, paint fills pixels, and composite assembles GPU layers.' },
+        { q: 'What is requestAnimationFrame?', type:'tricky', heat:2, a:'Schedules a callback before the next repaint, syncing with the browser\'s 60fps cycle. Unlike <code>setTimeout(fn, 16)</code>, it\'s frame-rate aware, pauses when the tab is hidden (saving CPU/battery), and batches DOM updates with the browser\'s own painting pass.' },
       ]},
     ]
   },
@@ -614,8 +671,8 @@ var DB = {
         { q: 'useState vs useReducer — when do you choose each?', type:'core', heat:3, a:'<code>useState</code> for simple independent state. <code>useReducer</code> when: multiple related values, next state depends on previous in complex ways, transitions follow named patterns. Makes logic testable.' },
         { q: 'What is prop drilling and how do you solve it?', type:'core', heat:3, a:"Passing props through intermediate components that don't need them. Solutions: Context (low-frequency globals like theme/auth), Zustand/Redux (high-frequency updates), component composition (children pattern)." },
         { q: 'What is React Context and what are its limitations?', type:'core', heat:2, a:'Passes data through component tree without prop drilling. Limitation: every consumer re-renders when context value changes. For high-frequency state, prefer Zustand/Redux over Context.' },
-        { q: 'Why did React move from class components to functional components?', type:'core', heat:3, a:'Class components had issues: <code>this</code> binding confusion, complex lifecycle methods, logic hard to reuse (mixins, HOCs were messy). Hooks solved this: <code>useState</code> replaces state, <code>useEffect</code> replaces lifecycle methods, custom hooks replace mixins — logic is composable, testable, and co-located.' },
-        { q: 'Why is Error Boundary still a class component? Can\'t we use hooks?', type:'deep', heat:2, a:'Error Boundaries use <code>getDerivedStateFromError</code> and <code>componentDidCatch</code> — these catch errors during the render phase. Hooks run inside render, so a hook catching a render error would itself be caught by the same error. React\'s reconciler has no functional equivalent hook for intercepting render-phase errors. Use the <code>react-error-boundary</code> package which wraps the class pattern cleanly.' },
+        { q: 'Why did React move from class components to functional components?', type:'core', heat:3, a:'Class components had issues: <code>this</code> binding confusion, complex lifecycle methods, logic hard to reuse. Hooks solved this: <code>useState</code> replaces state, <code>useEffect</code> replaces lifecycle methods, custom hooks replace mixins — logic is composable, testable, and co-located.' },
+        { q: 'Why is Error Boundary still a class component?', type:'deep', heat:2, a:"Error Boundaries use <code>getDerivedStateFromError</code> and <code>componentDidCatch</code> — these catch errors during the render phase. Hooks run inside render, so a hook catching a render error would itself be caught by the same error. React's reconciler has no functional equivalent hook for intercepting render-phase errors. Use the <code>react-error-boundary</code> package." },
       ]},
       { title: 'Performance', questions: [
         { q: 'What is React.memo and when does it help?', type:'core', heat:3, a:"Skips re-rendering if props haven't changed (shallow comparison). Useful for expensive components with stable props. Pair with <code>useCallback</code> for callback props. Useless if props change every render — adds wasted comparison cost." },
@@ -624,7 +681,7 @@ var DB = {
       ]},
       { title: 'Patterns & Advanced', questions: [
         { q: 'What are controlled vs uncontrolled components?', type:'core', heat:3, a:'Controlled: value driven by React state — React is source of truth. <code>&lt;input value={val} onChange={setVal}&gt;</code>. Uncontrolled: DOM manages its own state via <code>ref</code>. Controlled preferred — easier to validate and sync.' },
-        { q: 'What is forwardRef and when do you use it?', type:'core', heat:3, a:"By default, refs cannot be passed to child components as props. <code>forwardRef</code> wraps a component to accept a ref from its parent. Use when: building reusable input/button components where the parent needs DOM access, integrating with animation libraries, or exposing imperative methods via <code>useImperativeHandle</code>. In React 19, refs are now plain props — <code>forwardRef</code> is no longer needed." },
+        { q: 'What is forwardRef and when do you use it?', type:'core', heat:3, a:"By default, refs cannot be passed to child components as props. <code>forwardRef</code> wraps a component to accept a ref from its parent. In React 19, refs are now plain props — <code>forwardRef</code> is no longer needed." },
         { q: 'What are custom hooks and why are they useful?', type:'core', heat:3, a:'Functions starting with <code>use</code> that encapsulate reusable stateful logic. Extract <code>useState</code>/<code>useEffect</code> into testable, shareable units. Examples: <code>useDebounce</code>, <code>useFetch</code>, <code>useIntersectionObserver</code>.' },
         { q: 'What are Error Boundaries?', type:'core', heat:2, a:'Class components that catch JS errors in their child tree during render, preventing the whole app from crashing. Implement <code>componentDidCatch</code> and <code>getDerivedStateFromError</code>. Use <code>react-error-boundary</code> package for a clean functional API on top.' },
       ]},
@@ -637,7 +694,7 @@ var DB = {
       { title: 'Fundamentals & Routing', questions: [
         { q: 'What is Next.js and how does it differ from plain React?', type:'core', heat:3, a:'React is a UI library. Next.js is a full-stack framework adding: file-based routing, SSR/SSG/ISR, API routes, image/font optimization, and a production-ready build system. No manual Webpack/Babel/router setup needed.', router:'both' },
         { q: 'How does file-based routing work?', type:'core', heat:3, router:'both', dual:{pages:'Files in <code>pages/</code> become routes. <code>pages/about.js</code> → <code>/about</code>. <code>pages/blog/[slug].js</code> → <code>/blog/:slug</code>. <code>pages/api/</code> becomes API routes.', app:'Folders in <code>app/</code> are route segments. <code>page.tsx</code> defines the page. <code>app/about/page.tsx</code> → <code>/about</code>. Layouts, loading, error files are co-located.'} },
-        { q: 'What are layouts and how do they work?', type:'core', heat:3, router:'both', dual:{pages:'No built-in system. Wrap pages in a <code>&lt;Layout&gt;</code> in <code>_app.js</code>, or export a <code>getLayout</code> function per page.', app:'First-class feature. <code>layout.tsx</code> wraps all pages in that segment. Layouts persist across navigation (don\'t re-mount), can be nested, are Server Components by default.'} },
+        { q: 'What are layouts and how do they work?', type:'core', heat:3, router:'both', dual:{pages:'No built-in system. Wrap pages in a <code>&lt;Layout&gt;</code> in <code>_app.js</code>, or export a <code>getLayout</code> function per page.', app:"First-class feature. <code>layout.tsx</code> wraps all pages in that segment. Layouts persist across navigation (don't re-mount), can be nested, are Server Components by default."} },
         { q: 'What are loading.tsx and error.tsx in App Router?', type:'core', heat:2, router:'app', a:'<code>loading.tsx</code> auto-wraps the page in a <code>&lt;Suspense&gt;</code> boundary — shown while async data loads. <code>error.tsx</code> is an Error Boundary for that route segment. Replaces manual setup from Pages Router.' },
       ]},
       { title: 'Data Fetching', questions: [
@@ -648,7 +705,7 @@ var DB = {
       ]},
       { title: 'Performance & Architecture', questions: [
         { q: 'What is the difference between Server and Client Components?', type:'core', heat:3, router:'app', a:'Server Components: run only on server, zero JS to browser, can access DB/filesystem directly, cannot use hooks or browser APIs. Client Components (<code>"use client"</code>): run on both server (initial HTML) and client (interactivity), can use hooks/events, code IS in the JS bundle. Push "use client" as far down the tree as possible.' },
-        { q: 'What causes hydration errors?', type:'tricky', heat:3, router:'both', a:"Occurs when server-rendered HTML doesn't match client render. Causes: <code>typeof window</code> checks without guards, dates/random values differing between server/client, browser extensions modifying DOM, incorrect nesting like <code>&lt;p&gt;</code> inside <code>&lt;p&gt;</code>. Fix: wrap client-only code in <code>useEffect</code>." },
+        { q: 'What causes hydration errors?', type:'tricky', heat:3, router:'both', a:"Occurs when server-rendered HTML doesn't match client render. Causes: <code>typeof window</code> checks without guards, dates/random values differing between server/client, browser extensions modifying DOM, incorrect nesting. Fix: wrap client-only code in <code>useEffect</code>." },
         { q: 'What are Server Actions?', type:'core', heat:2, router:'app', a:'Functions marked <code>"use server"</code> running exclusively on server. Called from Client Components — Next.js auto-creates a POST endpoint. Replaces many API route use cases. Use API routes when: you need a public endpoint for external services or mobile apps.' },
         { q: 'How do you add SEO metadata?', type:'core', heat:2, router:'both', dual:{pages:'Use <code>next/head</code>: <code>&lt;Head&gt;&lt;title&gt;Page&lt;/title&gt;&lt;/Head&gt;</code> inside page. For OG tags, generate values in <code>getServerSideProps</code> and pass as props.', app:'Export <code>metadata</code> object or async <code>generateMetadata()</code> from any <code>page.tsx</code> or <code>layout.tsx</code>. Handles Open Graph, Twitter cards, canonical URLs natively. Next.js merges metadata up the tree.'} },
         { q: 'How does Next.js handle environment variables?', type:'core', heat:2, router:'both', a:'Server-only: any var in <code>.env</code>. Client-exposed: prefix <code>NEXT_PUBLIC_</code> — inlined at build time. Never put secrets in <code>NEXT_PUBLIC_</code>. File priority: <code>.env.local</code> > <code>.env.production/.env.development</code> > <code>.env</code>.' },
@@ -661,32 +718,93 @@ var DB = {
     sections: [
       { title: 'State Hooks', questions: [
         { q: 'useState — store and update a value.', type:'everyday', heat:3, a:'The most fundamental hook. Gives you a value and a setter. Calling the setter triggers a re-render. Never mutate state directly. Use functional form <code>prev =&gt;</code> when new state depends on old state.<br><br><code>const [count, setCount] = useState(0)</code><br><code>setCount(prev =&gt; prev + 1)</code><br><br>Tip: For objects, always spread: <code>setUser(prev =&gt; ({ ...prev, name: "Dhruv" }))</code>' },
-        { q: 'useReducer — complex state with multiple actions.', type:'sometimes', heat:2, a:'Better than useState when multiple related state values, or transitions follow named patterns (like Redux). Keeps update logic in one testable place.<br><br><code>const [state, dispatch] = useReducer(reducer, initialState)</code><br><code>dispatch({ type: "increment" })</code>' },
+        { q: 'useReducer — complex state with multiple actions.', type:'sometimes', heat:2, a:'Better than useState when multiple related state values, or transitions follow named patterns. Keeps update logic in one testable place.<br><br><code>const [state, dispatch] = useReducer(reducer, initialState)</code><br><code>dispatch({ type: "increment" })</code>' },
       ]},
       { title: 'Ref Hooks', questions: [
-        { q: "useRef — mutable value that doesn't trigger re-renders.", type:'everyday', heat:3, a:'Two main uses: (1) accessing a DOM element directly, (2) storing a value that persists across renders without causing re-renders. Changing <code>ref.current</code> does NOT re-render — use <code>useState</code> if UI needs to update.<br><br><code>const inputRef = useRef(null)</code><br><code>&lt;input ref={inputRef} /&gt;</code><br><code>inputRef.current.focus()</code>' },
+        { q: "useRef — mutable value that doesn't trigger re-renders.", type:'everyday', heat:3, a:"Two main uses: (1) accessing a DOM element directly, (2) storing a value that persists across renders without causing re-renders. Changing <code>ref.current</code> does NOT re-render.<br><br><code>const inputRef = useRef(null)</code><br><code>&lt;input ref={inputRef} /&gt;</code><br><code>inputRef.current.focus()</code>" },
         { q: "useImperativeHandle — customize what a parent's ref sees.", type:'rarely', heat:1, a:'Used with <code>forwardRef</code>. Exposes only specific methods to the parent ref instead of the raw DOM node. Only use when building component libraries needing fine-grained ref control.' },
       ]},
       { title: 'Effect Hooks', questions: [
-        { q: 'useEffect — run side effects after render.', type:'everyday', heat:3, a:"Runs after browser paints. Use for: data fetching, subscriptions, timers. No array = every render. Empty array = once on mount. With deps = when deps change. Return cleanup function for subscriptions/timers.<br><br>Most common bug: missing dependencies causing stale closures. ESLint's exhaustive-deps catches this." },
+        { q: 'useEffect — run side effects after render.', type:'everyday', heat:3, a:"Runs after browser paints. Use for: data fetching, subscriptions, timers. No array = every render. Empty array = once on mount. With deps = when deps change. Return cleanup function for subscriptions/timers.<br><br>Most common bug: missing dependencies causing stale closures." },
         { q: 'useLayoutEffect — like useEffect but fires before paint.', type:'rarely', heat:1, a:'Runs synchronously after DOM mutations but before paint — user never sees intermediate state. Use when: measuring DOM elements or synchronous DOM changes that would flicker with <code>useEffect</code>. Prefer <code>useEffect</code> almost always.' },
         { q: 'useInsertionEffect — for CSS-in-JS libraries only.', type:'rarely', heat:1, a:"Fires before any DOM mutations are read. Only for CSS-in-JS library authors inserting style rules before layout. If you're using it in app code, you're probably doing something wrong." },
       ]},
       { title: 'Performance Hooks', questions: [
-        { q: 'useMemo — cache an expensive computed value.', type:'sometimes', heat:3, a:'Memoizes a calculation result. Skips recomputing if deps unchanged. Use for: genuinely expensive calculations, stable object/array references for memoized children.<br><br>Do NOT use everywhere — adds overhead. Profile first. Common misuse: wrapping every object in useMemo unnecessarily.' },
+        { q: 'useMemo — cache an expensive computed value.', type:'sometimes', heat:3, a:'Memoizes a calculation result. Skips recomputing if deps unchanged. Use for: genuinely expensive calculations, stable object/array references for memoized children.<br><br>Do NOT use everywhere — adds overhead. Profile first.' },
         { q: 'useCallback — cache a function reference.', type:'sometimes', heat:3, a:"Returns a memoized function. Only useful combined with <code>React.memo</code> on the child — otherwise the function is a new reference every render causing child re-renders.<br><br>Tip: <code>useCallback</code> alone does nothing useful. It's a common misuse." },
         { q: 'useTransition — mark state updates as non-urgent.', type:'sometimes', heat:2, a:'Tells React some updates are low priority — can be interrupted by urgent updates (like typing). Gives <code>isPending</code> flag for loading state. Great for tab switches, search results, slow list updates.' },
-        { q: 'useDeferredValue — defer updating a value.', type:'sometimes', heat:2, a:'Like <code>useTransition</code> but for values you don\'t control (props). React renders with old value first, updates when idle. Keep input fast while slow list filters in background.<br><br>Rule: <code>useDeferredValue</code> for props/context values. <code>useTransition</code> when you control the state update.' },
+        { q: 'useDeferredValue — defer updating a value.', type:'sometimes', heat:2, a:"Like <code>useTransition</code> but for values you don't control (props). React renders with old value first, updates when idle. Keep input fast while slow list filters in background." },
       ]},
       { title: 'Context & ID Hooks', questions: [
-        { q: 'useContext — read a value from the nearest Context provider.', type:'everyday', heat:3, a:'Any component can access context without prop drilling. Re-renders every consumer when context value changes. Best for: low-frequency globals (theme, auth user, language). Avoid for high-frequency state — use Zustand/Redux instead.' },
-        { q: 'useId — generate a stable unique ID for SSR.', type:'sometimes', heat:1, a:'Same ID on server and client — no hydration mismatch. Use for linking form labels to inputs (<code>htmlFor</code>/<code>id</code>), ARIA attributes. Do not use for list keys. Before this, <code>Math.random()</code> caused hydration errors.' },
+        { q: 'useContext — read a value from the nearest Context provider.', type:'everyday', heat:3, a:'Any component can access context without prop drilling. Re-renders every consumer when context value changes. Best for: low-frequency globals (theme, auth user, language). Avoid for high-frequency state.' },
+        { q: 'useId — generate a stable unique ID for SSR.', type:'sometimes', heat:1, a:'Same ID on server and client — no hydration mismatch. Use for linking form labels to inputs, ARIA attributes. Do not use for list keys. Before this, <code>Math.random()</code> caused hydration errors.' },
       ]},
       { title: 'React 19 — New Hooks', questions: [
-        { q: 'use() — read a Promise or Context inside render.', type:'new', heat:2, a:'New in React 19. Unlike other hooks, <code>use</code> can be called conditionally. Suspends the component until the Promise resolves. Works with Suspense boundaries. Replaces many <code>useEffect</code>-based fetching patterns.<br><br><code>const user = use(userPromise)  // suspends until resolved</code>' },
+        { q: 'use() — read a Promise or Context inside render.', type:'new', heat:2, a:"New in React 19. Unlike other hooks, <code>use</code> can be called conditionally. Suspends the component until the Promise resolves. Works with Suspense boundaries. Replaces many <code>useEffect</code>-based fetching patterns.<br><br><code>const user = use(userPromise)  // suspends until resolved</code>" },
         { q: 'useFormStatus — know if parent form is submitting.', type:'new', heat:2, a:'Returns status of nearest parent <code>&lt;form&gt;</code>. Imported from <code>react-dom</code> (not <code>react</code>). Must be inside a child of the form. Perfect with Next.js Server Actions for disabling buttons during submission.' },
         { q: 'useActionState — manage state from a form action.', type:'new', heat:2, a:'Renamed from <code>useFormState</code> in React 19. Lets you read the return value of a Server Action and track its pending state. Use for form validation errors, success states, and loading indicators.' },
         { q: 'useOptimistic — show optimistic UI before server responds.', type:'new', heat:2, a:'Immediately shows expected result of a mutation while server request is in flight, auto-reverts if it fails. Makes apps feel instant. Great for likes, cart additions, todo toggles. Pairs perfectly with Server Actions.' },
+      ]},
+    ]
+  },
+
+  perf: {
+    color: '#a78bfa',
+    sections: [
+      { title: 'Core Web Vitals', questions: [
+        { q: 'What is FCP?', type:'core', heat:3, a:'First Contentful Paint — time until the first piece of content (text, image, SVG) is rendered. Measures perceived load speed. SSR improves FCP significantly. Target: under 1.8 seconds.' },
+        { q: 'What is LCP?', type:'core', heat:3, a:'Largest Contentful Paint — time until the largest visible content element (hero image, heading) is fully rendered. Core Web Vital. Good LCP is under 2.5 seconds. Fix by: preloading hero image, using SSR/SSG, optimizing images (WebP), using a CDN.' },
+        { q: 'What is CLS?', type:'core', heat:3, a:'Cumulative Layout Shift — measures visual stability, how much elements shift unexpectedly during load. Caused by: images without dimensions, dynamically injected content, late-loading fonts. Good CLS is under 0.1. Fix: always set width/height on images, reserve space for ads.' },
+        { q: 'What replaced FID and why?', type:'tricky', heat:3, a:'INP (Interaction to Next Paint) replaced FID in March 2024. FID only measured the first interaction; INP measures responsiveness across the entire page lifetime. Mentioning FID as current in an interview signals you\'re outdated.' },
+        { q: 'What is TTFB?', type:'core', heat:2, a:'Time to First Byte — how long until the browser receives the first byte. High TTFB delays FCP and LCP. Fix with: server-side caching, CDN, query optimization, edge rendering. Recommended under 800ms.' },
+      ]},
+      { title: 'CSR / SSR / SSG / ISR', questions: [
+        { q: 'What is CSR?', type:'core', heat:3, a:'The browser downloads a minimal HTML shell and uses JavaScript to render content. Initial load shows a blank screen until JS runs. Good for: SPAs, dashboards, authenticated apps. Bad for: SEO, slow networks.' },
+        { q: 'What is SSR?', type:'core', heat:3, a:'The server generates full HTML for each request. Users see content immediately (fast FCP), then JS downloads and hydrates. Good for: SEO-heavy pages, dynamic content, e-commerce. Trade-off: server load increases and there\'s a hydration tax gap between FCP and interactivity.' },
+        { q: 'What is SSG?', type:'core', heat:3, a:'Pages are pre-built at build time and served as static HTML — fastest delivery via CDN. Best for: blogs, docs, marketing pages. Downside: stale data between builds; must redeploy to update content.' },
+        { q: 'What is ISR?', type:'core', heat:3, a:'A Next.js feature combining SSG and SSR. Pages are statically generated but revalidated in the background after a set time (e.g. every 60 seconds). Fast static delivery + fresh content without full redeploys. Use for product listings, news articles.' },
+        { q: 'What is hydration and the hydration tax?', type:'tricky', heat:3, a:'Hydration is attaching React\'s event handlers to server-rendered HTML to make it interactive. The hydration tax is the gap between FCP (user sees content) and TTI (page becomes interactive). During this gap the page looks ready but clicks don\'t work.' },
+        { q: 'What are React Server Components and how do they differ from SSR?', type:'deep', heat:2, a:'RSCs run exclusively on the server — their code is never sent to the client bundle. SSR still sends the JS bundle for hydration. RSCs can directly access databases without an API layer. They can\'t use state, effects, or browser APIs. In Next.js App Router, components are Server Components by default.' },
+        { q: 'What is streaming SSR?', type:'deep', heat:2, a:'Instead of waiting for the entire HTML, the server streams chunks as they\'re computed. In Next.js App Router, Suspense boundaries enable streaming — the shell renders immediately, then each suspended section streams in as its data resolves.' },
+        { q: 'What is edge rendering?', type:'deep', heat:2, a:'Runs code at CDN edge nodes geographically close to the user — lower latency than a centralized server. Limitation: restricted API (no Node.js built-ins like <code>fs</code>). Best for: personalization, A/B testing, geolocation-based content.' },
+      ]},
+      { title: 'Optimization Techniques', questions: [
+        { q: 'How do you measure and improve Core Web Vitals?', type:'core', heat:3, a:'Measure with: Lighthouse (lab), Chrome DevTools Performance tab, Web Vitals JS library (field). Improve LCP: preload hero images, SSR/SSG, CDN. Improve CLS: set image dimensions, font-display: swap. Improve INP: reduce JS execution, use web workers, break long tasks.' },
+        { q: 'How do you prevent CLS?', type:'core', heat:2, a:'Set explicit width and height on images and videos. Use <code>font-display: optional</code> or <code>swap</code>. Reserve space for ads and dynamically injected content. Avoid inserting content above existing content after load. Use CSS <code>aspect-ratio</code> for responsive media.' },
+        { q: 'How would you optimize a slow LCP score?', type:'tricky', heat:3, a:'Identify the LCP element with Lighthouse. Fixes: add <code>&lt;link rel="preload"&gt;</code> for the hero image, serve images in WebP/AVIF, size images correctly, use SSR/SSG, use a CDN, remove render-blocking CSS above the fold, check server TTFB.' },
+        { q: 'What is render caching?', type:'deep', heat:2, a:'Stores previously computed responses so future requests are served instantly. HTTP cache (<code>Cache-Control</code>, <code>ETag</code>) caches assets in the browser. CDN caches SSG/ISR pages at the edge. Next.js fetch cache memoizes server-side data fetches. Reduces TTFB and server load.' },
+        { q: 'What is Cache-Control?', type:'core', heat:2, a:'An HTTP header controlling how browsers and CDNs cache responses. Key directives: <code>max-age=N</code> (cache for N seconds), <code>no-cache</code> (must revalidate), <code>no-store</code> (never cache), <code>stale-while-revalidate=N</code> (serve stale while fetching fresh). Static assets use <code>max-age=31536000</code> with content-hash filenames.' },
+        { q: 'How does lazy loading improve performance?', type:'core', heat:3, a:'Defers loading of off-screen resources until needed. Images: <code>loading="lazy"</code> or IntersectionObserver. JS: dynamic <code>import()</code> for code splitting. Reduces initial page weight, improves LCP and TTI. Critical above-the-fold content should never be lazy loaded.' },
+      ]},
+    ]
+  },
+
+  render: {
+    color: '#f472b6',
+    sections: [
+      { title: 'Browser Rendering Pipeline', questions: [
+        { q: 'What happens when you type a URL and press enter?', type:'core', heat:3, a:'DNS lookup → TCP connection (3-way handshake) → TLS handshake → HTTP GET request → server responds with HTML → browser parses HTML, discovers and requests resources → CSSOM and DOM built → render tree → layout → paint → composite → page visible.' },
+        { q: 'What is the difference between async and defer on script tags?', type:'core', heat:3, a:'Both download without blocking HTML parsing. <code>async</code> executes as soon as downloaded — order not guaranteed. <code>defer</code> executes after HTML is fully parsed, in document order. Use <code>defer</code> for scripts that depend on the DOM. Use <code>async</code> for independent scripts like analytics.' },
+        { q: 'What is paint and composite in the rendering pipeline?', type:'tricky', heat:2, a:'Paint converts the render tree into pixels per layer. Composite assembles all layers in correct order on the GPU. Composite is cheapest. Triggering only composite (<code>transform</code>, <code>opacity</code>) is fastest. Triggering paint (color, background) is moderate. Triggering layout/reflow (size, position) is most expensive.' },
+        { q: 'What are browser layers and how do you promote an element?', type:'deep', heat:2, a:'The browser splits the page into GPU-composited layers. Promotion happens for: animated transforms, opacity, video, canvas, <code>will-change: transform</code>. Don\'t over-promote — each layer uses GPU memory. Use sparingly for elements that animate frequently.' },
+        { q: 'What is the difference between load and DOMContentLoaded?', type:'core', heat:3, a:'<code>DOMContentLoaded</code> fires when HTML is fully parsed and DOM is built — doesn\'t wait for images or stylesheets. <code>load</code> fires when the entire page including all resources has finished loading. Use <code>DOMContentLoaded</code> for DOM manipulation scripts; <code>load</code> for things that need images to be sized.' },
+        { q: 'What is a service worker?', type:'deep', heat:2, a:'A JS file running in a background thread separate from the main page. It intercepts network requests and can serve cached responses. Lifecycle: install (cache assets) → activate (clean old caches) → fetch (intercept requests). Enables offline PWAs, push notifications, background sync. Only works on HTTPS.' },
+      ]},
+    ]
+  },
+
+  resource: {
+    color: '#22d3ee',
+    sections: [
+      { title: 'Resource Hints', questions: [
+        { q: 'What is <code>&lt;link rel="preload"&gt;</code>?', type:'core', heat:3, a:'Tells the browser to fetch a resource at high priority immediately — even before the parser would normally discover it. Use for: hero images, critical fonts, above-the-fold JS. Always include the <code>as</code> attribute — without it the browser fetches at lowest priority and may double-fetch.' },
+        { q: 'What is <code>&lt;link rel="prefetch"&gt;</code>?', type:'core', heat:2, a:'Fetches a resource in the background at idle time for a likely future navigation. Stored in HTTP cache. Browser may ignore it under poor network or memory pressure. Use for: next route\'s JS bundle, images likely viewed next. Does not execute the script — just downloads and caches it.' },
+        { q: 'What is <code>&lt;link rel="preconnect"&gt;</code>?', type:'core', heat:3, a:'Establishes a TCP connection + TLS handshake to a third-party origin early, without downloading anything. Saves 100–500ms when that origin is later requested. Use for Google Fonts, CDN origins, API domains. Add <code>crossorigin</code> for CORS resources like fonts. Limit to 2–3 origins.' },
+        { q: 'What is <code>&lt;link rel="dns-prefetch"&gt;</code>?', type:'tricky', heat:2, a:'Only resolves the DNS for a domain early — no TCP/TLS handshake. Much cheaper than preconnect. Saves 20–120ms. Use as a fallback for preconnect, or for domains you connect to occasionally. Use both together for maximum coverage on older browsers.' },
+        { q: 'What is <code>&lt;link rel="modulepreload"&gt;</code>?', type:'deep', heat:1, a:'Like preload but specifically for ES modules. Also parses and compiles the module, not just downloads it. Regular preload + <code>as="script"</code> doesn\'t compile eagerly. Next.js and Vite use this automatically for entry chunks.' },
+        { q: 'What is the Speculation Rules API?', type:'deep', heat:1, a:'Modern Chrome (109+) replacement for page prefetch. Lets you prefetch or prerender entire pages based on rules. Prerender actually executes JS and renders the page in a hidden tab — near-instant navigation. Defined via <code>&lt;script type="speculationrules"&gt;</code> with JSON config.' },
+        { q: 'What is the common trap with font preload?', type:'tricky', heat:2, a:'Forgetting <code>crossorigin</code> on font preloads. Fonts use CORS — without <code>crossorigin</code>, the browser fetches the font twice: once for preload, once when CSS requests it with CORS headers. Always use <code>&lt;link rel="preload" href="/font.woff2" as="font" crossorigin&gt;</code>.' },
+        { q: 'What is the difference between preload, prefetch, and preconnect?', type:'core', heat:3, a:'<code>preload</code> fetches a resource immediately for the current page (high priority). <code>prefetch</code> fetches for likely future navigation (low priority, background). <code>preconnect</code> establishes TCP/TLS connection to a domain early — use for third-party origins like fonts or API domains.' },
       ]},
     ]
   },
@@ -756,7 +874,7 @@ var DB = {
         {
           q: 'What is XSS and how do you prevent it?',
           type:'core', heat:3,
-          a:'XSS (Cross-Site Scripting) is when an attacker injects malicious JS into your page. Other users execute it — stealing cookies, capturing keystrokes, or redirecting them.<div class="code-block">// VULNERABLE\ndiv.innerHTML = userInput;\neval(userInput);\n\n// SAFE\ndiv.textContent = userInput;                  // never executes as HTML\ndiv.innerHTML = DOMPurify.sanitize(input);    // if HTML is required</div><div class="tip-green">&#x1F4A1; Three variants: Stored (in DB), Reflected (URL params), DOM-based (no server). A Content Security Policy (CSP) header mitigates all three by restricting which scripts can run.</div>'
+          a:'XSS (Cross-Site Scripting) is when an attacker injects malicious JS into your page.<div class="code-block">// VULNERABLE\ndiv.innerHTML = userInput;\neval(userInput);\n\n// SAFE\ndiv.textContent = userInput;                  // never executes as HTML\ndiv.innerHTML = DOMPurify.sanitize(input);    // if HTML is required</div><div class="tip-green">&#x1F4A1; Three variants: Stored (in DB), Reflected (URL params), DOM-based (no server). A Content Security Policy (CSP) header mitigates all three by restricting which scripts can run.</div>'
         },
         {
           q: 'What is CORS and why do browsers enforce it?',
@@ -766,7 +884,7 @@ var DB = {
         {
           q: 'What is CSRF and how do you defend against it?',
           type:'core', heat:3,
-          a:'CSRF tricks a logged-in user\'s browser into making unintended requests to your site. Since browsers auto-attach cookies, the server cannot tell the difference.<br><br><strong>Attack:</strong> user logs into bank.com → visits evil.com → evil.com loads <code>&lt;img src="bank.com/transfer?to=hacker"&gt;</code> → browser sends the GET with bank cookies → money gone.<br><br><strong>Defenses:</strong><br>1. <code>SameSite=Lax</code> on cookies — blocks cross-site POST<br>2. CSRF tokens — secret per-session value verified server-side<br>3. Check <code>Origin</code> / <code>Referer</code> headers<div class="tip-green">&#x1F4A1; <code>SameSite=Lax</code> is now the browser default. It blocks cross-site POST while still allowing cookies on normal link clicks.</div>'
+          a:'CSRF tricks a logged-in user\'s browser into making unintended requests to your site.<br><br><strong>Defenses:</strong><br>1. <code>SameSite=Lax</code> on cookies — blocks cross-site POST<br>2. CSRF tokens — secret per-session value verified server-side<br>3. Check <code>Origin</code> / <code>Referer</code> headers<div class="tip-green">&#x1F4A1; <code>SameSite=Lax</code> is now the browser default. It blocks cross-site POST while still allowing cookies on normal link clicks.</div>'
         },
       ]},
       { title: 'Performance', questions: [
@@ -793,7 +911,7 @@ var DB = {
           a:'SEO meta tags tell search engines about your page. Open Graph tags control how links look when shared on social platforms.<div class="code-block">&lt;title&gt;Page Title — under 60 chars&lt;/title&gt;\n&lt;meta name="description" content="Max 150 chars" /&gt;\n&lt;link rel="canonical" href="https://example.com/page" /&gt;\n\n&lt;!-- Open Graph — controls social share previews --&gt;\n&lt;meta property="og:title"       content="Article Title" /&gt;\n&lt;meta property="og:description" content="Summary..." /&gt;\n&lt;meta property="og:image"       content="https://example.com/1200x630.jpg" /&gt;\n&lt;meta property="og:url"         content="https://example.com/article" /&gt;\n&lt;meta name="twitter:card"       content="summary_large_image" /&gt;</div><div class="tip-green">&#x1F4A1; OG image must be an absolute URL. Recommended size: 1200×630px. Platforms cache images heavily — append <code>?v=2</code> to bust the cache after updates.</div>'
         },
         {
-          q: 'Why is SSR better for SEO than CSR? Compare SSR, CSR, SSG, ISR.',
+          q: 'Why is SSR better for SEO than CSR?',
           type:'core', heat:3,
           a:'CSR sends an empty HTML shell — crawlers may see nothing if they do not fully run JS. SSR renders full HTML on every request — crawlers immediately see content.<br><br><table class="atbl"><tr><th>Strategy</th><th>HTML on arrival</th><th>SEO</th><th>Best for</th></tr><tr><td>CSR</td><td>Empty shell</td><td>Risky</td><td>Dashboards, auth apps</td></tr><tr><td>SSR</td><td>Full per-request</td><td>Great</td><td>Dynamic / e-commerce</td></tr><tr><td>SSG</td><td>Pre-built</td><td>Best</td><td>Blogs, docs, marketing</td></tr><tr><td>ISR</td><td>Pre-built + revalidate</td><td>Great</td><td>Mostly-static + fresh</td></tr></table>'
         },
@@ -817,17 +935,12 @@ var DB = {
         {
           q: 'What is Webpack? What is the difference between a Loader and a Plugin?',
           type:'core', heat:3,
-          a:'Webpack is a module bundler — it traces dependencies across JS/CSS/images and outputs optimized files for the browser.<br><br><strong>Loaders</strong> transform individual files (per-module level):<div class="code-block">module: {\n  rules: [\n    { test: /\.tsx?$/,  use: "babel-loader" },   // TS → JS\n    { test: /\.scss$/,  use: ["style-loader", "css-loader", "sass-loader"] },\n  ]\n}</div><strong>Plugins</strong> operate on the entire build process:<div class="code-block">plugins: [\n  new HtmlWebpackPlugin({ template: "./index.html" }),\n  new MiniCssExtractPlugin({ filename: "[name].[contenthash].css" }),\n]</div><div class="tip-green">&#x1F4A1; Vite is now preferred for new projects — native ESM in dev (instant HMR), Rollup for production. Significantly faster startup than Webpack.</div>'
+          a:'Webpack is a module bundler — it traces dependencies across JS/CSS/images and outputs optimized files for the browser.<br><br><strong>Loaders</strong> transform individual files (per-module level):<div class="code-block">module: {\n  rules: [\n    { test: /\\.tsx?$/,  use: "babel-loader" },\n    { test: /\\.scss$/,  use: ["style-loader", "css-loader", "sass-loader"] },\n  ]\n}</div><strong>Plugins</strong> operate on the entire build process:<div class="code-block">plugins: [\n  new HtmlWebpackPlugin({ template: "./index.html" }),\n  new MiniCssExtractPlugin({ filename: "[name].[contenthash].css" }),\n]</div><div class="tip-green">&#x1F4A1; Vite is now preferred for new projects — native ESM in dev (instant HMR), Rollup for production. Significantly faster startup than Webpack.</div>'
         },
         {
           q: 'What is tree shaking and how does it work?',
           type:'tricky', heat:2,
-          a:'Tree shaking removes unused exports from the bundle — "dead code elimination". Webpack statically analyzes ES module <code>import/export</code> statements and excludes anything never imported anywhere.<div class="code-block">// math.js\nexport const add      = (a, b) => a + b;\nexport const multiply = (a, b) => a * b; // never imported → removed\n\n// app.js\nimport { add } from "./math"; // only add makes it into the bundle</div><strong>Requirements:</strong><br>• ES Modules (<code>import/export</code>) — CommonJS (<code>require</code>) cannot be statically analyzed<br>• <code>"sideEffects": false</code> in package.json<br>• <code>mode: "production"</code> in Webpack<div class="tip-green">&#x1F4A1; CSS tree shaking: Tailwind JIT or PurgeCSS scan your HTML/JS and remove unused classes. Tailwind shrinks from 3MB+ to ~10KB in production.</div>'
-        },
-        {
-          q: 'How does frontend analytics work? What are the performance and privacy implications?',
-          type:'tricky', heat:2,
-          a:'Analytics tools (GA4, Mixpanel, Amplitude) inject a JS snippet that fires events to their servers when users interact with your page.<br><br><strong>Performance impact:</strong> Third-party scripts add 50–200ms to load time. Always load with <code>async</code> or defer via <code>requestIdleCallback</code>.<br><br><strong>Privacy:</strong> GDPR and CCPA require explicit consent before setting tracking cookies. Consider cookie-free alternatives like Plausible or Fathom — no consent banners needed.<div class="tip-green">&#x1F4A1; Add analytics domains to your CSP header — e.g. <code>script-src \'self\' https://www.googletagmanager.com</code> — or the scripts are silently blocked.</div>'
+          a:'Tree shaking removes unused exports from the bundle. Webpack statically analyzes ES module <code>import/export</code> statements and excludes anything never imported anywhere.<div class="code-block">// math.js\nexport const add      = (a, b) => a + b;\nexport const multiply = (a, b) => a * b; // never imported → removed\n\n// app.js\nimport { add } from "./math"; // only add makes it into the bundle</div><strong>Requirements:</strong><br>• ES Modules (<code>import/export</code>) — CommonJS (<code>require</code>) cannot be statically analyzed<br>• <code>"sideEffects": false</code> in package.json<br>• <code>mode: "production"</code> in Webpack<div class="tip-green">&#x1F4A1; CSS tree shaking: Tailwind JIT or PurgeCSS scan your HTML/JS and remove unused classes. Tailwind shrinks from 3MB+ to ~10KB in production.</div>'
         },
       ]},
     ]
@@ -953,7 +1066,8 @@ function render() {
 function updateGlobalStats() {
   var totalQ = 0, totalDone = 0;
   Object.keys(DB).forEach(function(tab) {
-    var qs = DB[tab].sections.flatMap(function(s) { return s.questions; });
+    var qs = [];
+    DB[tab].sections.forEach(function(s) { qs = qs.concat(s.questions); });
     totalQ += qs.length;
     qs.forEach(function(_, i) { if (checked[tab+i]) totalDone++; });
   });
